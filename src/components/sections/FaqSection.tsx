@@ -13,25 +13,25 @@ export function FaqSection() {
 
   return (
     <section
-      className="w-full px-4 sm:px-6 lg:px-8 py-16 lg:py-20 border-b border-[#000000]"
+      className="w-full px-4 sm:px-6 lg:px-12 py-16 lg:py-24 border-b border-[#000000] scroll-mt-16"
       id="faq"
     >
       <div className="max-w-[1240px] mx-auto">
         {/* Section Header */}
-        <div className="max-w-2xl mb-12">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#282914] block mb-2 font-bold">
+        <div className="max-w-2xl mb-12 lg:mb-16">
+          <span className="font-label-caption text-xs uppercase tracking-widest text-[#282914] block mb-2 font-bold">
             A FEW USEFUL ANSWERS
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#282914] tracking-tight mb-3 leading-[1.15]">
+          <h2 className="font-heading-section text-heading-section text-[#282914] tracking-tight mb-3">
             Before we get started.
           </h2>
-          <p className="text-base sm:text-lg text-[#282914]/85 leading-relaxed">
+          <p className="font-body-lg text-body-lg text-[#282914]/90">
             Straight answers to common questions about our working relationship,
             contracts and deliverables.
           </p>
         </div>
 
-        {/* Interactive Accordion */}
+        {/* Interactive Accordion Container */}
         <div className="max-w-3xl border-t border-[#000000] flex flex-col">
           {faqData.map((item, index) => (
             <AccordionItem
@@ -48,4 +48,3 @@ export function FaqSection() {
     </section>
   );
 }
-

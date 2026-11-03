@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
 interface AccordionItemProps {
@@ -22,24 +23,24 @@ export function AccordionItem({
       <button
         onClick={onToggle}
         type="button"
-        className="w-full py-5 sm:py-6 flex items-center justify-between text-left group cursor-pointer focus:outline-none"
+        className="faq-toggle w-full py-6 flex items-center justify-between text-left group cursor-pointer focus:outline-none"
         aria-expanded={isOpen}
       >
-        <span className="text-base sm:text-lg font-semibold text-[#282914] pr-4 group-hover:text-[#000000] transition-colors">
+        <span className="font-heading-card text-lg text-[#282914] font-semibold pr-4 group-hover:text-[#000000] transition-colors">
           {question}
         </span>
         <span
           className={cn(
-            "material-symbols-outlined text-[22px] text-[#282914] shrink-0 transition-transform duration-200",
+            "transition-transform duration-200 text-[#282914] shrink-0",
             isOpen && "rotate-45"
           )}
         >
-          {isOpen ? "close" : "add"}
+          <Icon name={isOpen ? "close" : "add"} size={22} />
         </span>
       </button>
       <div
         className={cn(
-          "overflow-hidden transition-all duration-200 text-sm sm:text-base text-[#282914]/85 leading-relaxed font-normal",
+          "overflow-hidden transition-all duration-200 text-[#282914] leading-relaxed font-body-md",
           isOpen ? "max-h-96 pb-6 opacity-100" : "max-h-0 opacity-0"
         )}
       >
@@ -48,4 +49,3 @@ export function AccordionItem({
     </div>
   );
 }
-
