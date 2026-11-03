@@ -46,3 +46,4 @@ export function WhyUsSection() {
     </section>
   );
 }
+

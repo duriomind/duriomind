@@ -159,3 +159,4 @@ export const projectsData: Project[] = [
     footerMeta: "All Systems Operational",
   },
 ];
+

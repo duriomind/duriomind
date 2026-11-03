@@ -41,3 +41,4 @@ export const industriesData: Industry[] = [
     tag: "Operations Stream",
   },
 ];
+

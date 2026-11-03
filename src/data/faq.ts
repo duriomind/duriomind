@@ -30,3 +30,4 @@ export const faqData: FaqItem[] = [
       "We start with a discussion about your goals and requirements. After discovery, we provide a written proposal and project scope for approval.",
   },
 ];
+
