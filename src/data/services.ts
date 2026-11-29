@@ -1,62 +1,76 @@
-export interface Service {
-  category: string;
-  categoryNumber: string;
-  icon: string;
+export interface CapabilityItem {
+  code: string;
+  icon: "phone" | "chat" | "workflow" | "plug";
   title: string;
   description: string;
-  deliverables: string[];
+  badge?: string;
+  indicator?: "wave" | "flow";
+  tags: string[];
+  bullets: string[];
   ctaLabel: string;
-  ctaHref: string;
 }
 
-export const servicesData: Service[] = [
+export const capabilitiesData: CapabilityItem[] = [
   {
-    category: "Category 01",
-    categoryNumber: "01 / WEB",
-    icon: "web",
-    title: "Websites & Digital Experiences",
+    code: "01 / VOICE",
+    icon: "phone",
+    title: "Custom AI Voice Agents",
     description:
-      "Make it easier for people to understand your offer, trust your business and take the next step.",
-    deliverables: [
-      "Business websites and landing pages.",
-      "Product catalogues and portfolio sites.",
-      "Booking and enquiry journeys.",
-      "Responsive, mobile-first interfaces.",
+      "Intelligent voice agents for inbound and outbound business communication.",
+    indicator: "wave",
+    tags: ["Inbound Calls", "Outbound Follow-ups", "Live Handoff"],
+    bullets: [
+      "AI-powered call answering.",
+      "Customer enquiry handling.",
+      "Lead qualification & appointment scheduling.",
+      "Call routing, human handoff & voice experiences.",
     ],
-    ctaLabel: "Explore Web Development →",
-    ctaHref: "#contact",
+    ctaLabel: "Explore Voice AI",
   },
   {
-    category: "Category 02",
-    categoryNumber: "02 / SYSTEMS",
-    icon: "terminal",
-    title: "Custom Business Software",
+    code: "02 / CHAT",
+    icon: "chat",
+    title: "Custom AI Chat Agents",
     description:
-      "Replace disconnected processes with useful tools designed around your team's real workflows.",
-    deliverables: [
-      "Customer, team and admin portals.",
-      "Booking and subscription systems.",
-      "Payments, billing and dashboards.",
-      "Role-based access and integrations.",
+      "Business-aware agents across websites and supported messaging channels.",
+    badge: "Multi-Channel",
+    tags: ["Website Chat", "WhatsApp", "Instagram & Messenger"],
+    bullets: [
+      "Website AI chat & WhatsApp automation.",
+      "Instagram and Messenger integrations.",
+      "Customer enquiry, product & service information.",
+      "Human handoff and conversation management.",
     ],
-    ctaLabel: "Explore Custom Software →",
-    ctaHref: "#contact",
+    ctaLabel: "Explore Chat AI",
   },
   {
-    category: "Category 03",
-    categoryNumber: "03 / AUTOMATION",
-    icon: "psychology",
-    title: "AI Agents & Workflow Automation",
-    description:
-      "Give routine conversations and repeatable tasks a more consistent, connected path.",
-    deliverables: [
-      "Voice and chat assistants.",
-      "Lead capture and qualification flows.",
-      "Appointment and follow-up workflows.",
-      "WhatsApp, CRM and task automation.",
+    code: "03 / WORKFLOWS",
+    icon: "workflow",
+    title: "AI Workflow Automation",
+    description: "Connect AI agents to your daily business operations.",
+    indicator: "flow",
+    tags: ["CRM Sync", "Booking Rules", "Team Alerts"],
+    bullets: [
+      "Lead capture, qualification & CRM updates.",
+      "Appointment, calendar & follow-up workflows.",
+      "Notifications, document and data processing.",
+      "Custom business process automation.",
     ],
-    ctaLabel: "Explore AI Solutions →",
-    ctaHref: "#contact",
+    ctaLabel: "Explore Automation",
+  },
+  {
+    code: "04 / INTEGRATIONS",
+    icon: "plug",
+    title: "Custom AI Integrations",
+    description: "Bring AI into the software your business already uses.",
+    badge: "APIs & Systems",
+    tags: ["Existing CRM", "REST APIs", "Databases"],
+    bullets: [
+      "CRM and customer management systems.",
+      "Business APIs, databases & booking platforms.",
+      "Internal business applications & AI services.",
+      "Custom software integrations.",
+    ],
+    ctaLabel: "Explore Integrations",
   },
 ];
-

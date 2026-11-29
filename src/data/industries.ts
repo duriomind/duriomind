@@ -1,44 +1,42 @@
-export interface Industry {
-  sector: string;
-  code: string;
-  icon: string;
+export interface IndustrySector {
+  sectorLabel: string;
+  icon: "grid" | "briefcase" | "wrench" | "store";
   title: string;
   description: string;
-  tag: string;
+  footerLabel: string;
 }
 
-export const industriesData: Industry[] = [
+export const industriesData: IndustrySector[] = [
   {
-    sector: "SECTOR 01",
-    code: "01",
-    icon: "local_hospital",
-    title: "Clinics & Healthcare Teams",
-    description: "Patient enquiry flows, booking synchronization, digital presence.",
-    tag: "Specialized Setup",
+    sectorLabel: "SECTOR 01",
+    icon: "grid",
+    title: "Real Estate & Property Management",
+    description:
+      "Automate property enquiries, qualify buyers and tenants, answer approved property questions, coordinate viewings and update CRM systems.",
+    footerLabel: "Property Enquiries",
   },
   {
-    sector: "SECTOR 02",
-    code: "02",
-    icon: "home_repair_service",
-    title: "Home & Local Services",
-    description: "Dispatch scheduling, subscription maintenance, customer management.",
-    tag: "Service Logistics",
+    sectorLabel: "SECTOR 02",
+    icon: "briefcase",
+    title: "Hospitality & Serviced Apartments",
+    description:
+      "Handle guest enquiries, provide booking information, coordinate routine guest requests and connect customer communication with operational teams.",
+    footerLabel: "Guest Operations",
   },
   {
-    sector: "SECTOR 03",
-    code: "03",
-    icon: "storefront",
-    title: "Retail, Wholesalers & Brands",
-    description: "Dynamic product catalogues, WhatsApp-based order enquiries, admin controls.",
-    tag: "Direct Commerce",
+    sectorLabel: "SECTOR 03",
+    icon: "wrench",
+    title: "Home & Professional Services",
+    description:
+      "Answer service enquiries, qualify potential customers, coordinate appointments and connect agents with existing business systems.",
+    footerLabel: "Service Intake",
   },
   {
-    sector: "SECTOR 04",
-    code: "04",
-    icon: "business_center",
-    title: "Professional Service Businesses",
-    description: "Client portals, automated intake, document handover systems.",
-    tag: "Operations Stream",
+    sectorLabel: "SECTOR 04",
+    icon: "store",
+    title: "E-commerce & Retail",
+    description:
+      "Support product enquiries, order-related questions, delivery information and customer-service workflows.",
+    footerLabel: "Retail Support",
   },
 ];
-

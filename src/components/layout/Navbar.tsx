@@ -1,128 +1,257 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
-import Link from "next/link";
 import { siteConfig } from "@/data/site-config";
-import { Icon } from "@/components/ui/icon";
-import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+  const [activeHref, setActiveHref] = React.useState("#services");
 
-  // Close mobile drawer when clicking a link
-  const handleNavClick = () => {
-    setMobileMenuOpen(false);
-  };
-
-  // Lock body scroll when mobile menu is open
   React.useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+    const onScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+      setScrollProgress(progress);
+      setScrolled(scrollTop > 24);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  React.useEffect(() => {
+    const sectionIds = [
+      "#services",
+      "#industries",
+      "#architecture",
+      "#pricing",
+      "#faq",
+    ];
+    const observedSections = sectionIds
+      .map((id) => document.querySelector(id))
+      .filter((el): el is Element => Boolean(el));
+
+    if (observedSections.length === 0 || !("IntersectionObserver" in window)) {
+      return;
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveHref(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0 }
+    );
+
+    observedSections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
 
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 bg-[#F2F2F2] border-b border-[#000000] h-16">
-        <div className="w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-          {/* Brand Logo & Studio Name */}
-          <Link
-            href="#"
-            className="flex items-center gap-2.5 group focus:outline-none"
-          >
-            <div className="relative w-7 h-7 shrink-0">
-              <Image
-                src={siteConfig.logoUrl}
-                alt="Duriomind Logo"
-                width={28}
-                height={28}
-                unoptimized
-                className="w-7 h-7 object-contain rounded-xs"
-                priority
-              />
-            </div>
-            <span className="font-bold text-lg tracking-tight text-[#282914]">
-              {siteConfig.name}
-            </span>
-          </Link>
+      {/* Global Scroll Progress Bar */}
+      <div
+        id="scroll-progress-bar"
+        className="fixed left-0 top-0 z-[100] h-[3px] w-full origin-left bg-[#282914] pointer-events-none"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+        aria-hidden="true"
+      />
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {siteConfig.navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="font-body-md text-[14px] font-medium text-[#282914] hover:text-[#000000] border-b border-transparent hover:border-[#282914] pb-0.5 transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+      {/* Sticky Header */}
+      <header
+        id="main-navbar"
+        className={`fixed top-0 left-0 w-full z-50 border-b transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          scrolled
+            ? "h-[68px] border-[#000000]/10 bg-[#F2F2F2]/95 backdrop-blur-md shadow-xs"
+            : "h-[80px] border-transparent bg-[#F2F2F2]/80 backdrop-blur-xs"
+        }`}
+      >
+        <div className="site-frame px-4 sm:px-8 lg:px-10 h-full flex items-center justify-between gap-4">
+          <BrandLogo variant="light" />
+
+          {/* Desktop Segmented Pill Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#282914]/[0.06] border border-[#000000]/[0.07]"
+          >
+            {siteConfig.navItems.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setActiveHref(item.href)}
+                  className={`nav-pill-link nav-underline px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-180 ${
+                    isActive
+                      ? "bg-[#FFFFFF] text-[#282914] shadow-xs"
+                      : "text-[#282914]/70 hover:text-[#282914]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Right Action: Start Project CTA + Mobile Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right Action: Pill CTA + Mobile Hamburger */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
+              id="mobile-menu-toggle"
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden inline-flex items-center justify-center p-2 rounded-xs text-[#282914] hover:bg-[#282914]/10 transition-colors focus:outline-none cursor-pointer"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="lg:hidden inline-flex items-center justify-center p-2 rounded-full text-[#282914] hover:bg-[#282914]/10 transition-colors focus:outline-none cursor-pointer"
               aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
             >
-              <Icon name={mobileMenuOpen ? "close" : "menu"} size={22} />
+              {mobileMenuOpen ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0"
+                  aria-hidden="true"
+                >
+                  <path d="M4 5h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 19h16" />
+                </svg>
+              )}
             </button>
 
             <a
               href="#contact"
-              className="inline-flex items-center justify-center px-4 sm:px-5 h-9 sm:h-10 rounded-xs bg-[#282914] text-[#F2F2F2] border border-[#000000] font-label-btn text-[13px] sm:text-[14px] font-semibold hover:bg-[#000000] transition-colors shadow-xs active:scale-[0.98]"
+              className="group inline-flex items-center justify-center gap-1.5 px-5 h-10 rounded-full bg-[#FFFFFF] text-[#282914] border border-[#000000]/15 font-medium text-[13.5px] hover:bg-[#282914] hover:text-[#F2F2F2] hover:border-[#282914] transition-all duration-200 shadow-xs active:scale-[0.98]"
             >
-              Start a Project
+              <span className="hidden sm:inline">Book a Discovery Call</span>
+              <span className="sm:hidden">Let&apos;s Talk</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="hidden sm:inline shrink-0 transition-transform duration-180 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </a>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer (Responsive Slide-down sheet) */}
+      {/* Mobile Drawer */}
       <div
-        className={cn(
-          "fixed inset-0 top-16 z-40 bg-[#000000]/50 backdrop-blur-xs transition-opacity lg:hidden",
+        id="mobile-drawer-overlay"
+        style={{ top: scrolled ? "68px" : "80px" }}
+        onClick={() => setMobileMenuOpen(false)}
+        className={`fixed inset-0 z-40 bg-[#000000]/50 backdrop-blur-xs transition-opacity lg:hidden ${
           mobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
-        )}
-        onClick={() => setMobileMenuOpen(false)}
+        }`}
       >
         <div
-          className={cn(
-            "w-full bg-[#F2F2F2] border-b border-[#000000] px-5 py-6 shadow-2xl transition-transform duration-250 ease-out",
-            mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
-          )}
+          id="mobile-drawer-panel"
           onClick={(e) => e.stopPropagation()}
+          className={`w-full bg-[#F2F2F2] px-5 py-6 shadow-2xl transition-transform duration-250 ease-out rounded-b-2xl ${
+            mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
+          }`}
         >
           <div className="flex flex-col gap-4 max-w-[390px] mx-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#000000]/15">
+            <div className="flex items-center justify-between pb-3 border-b border-[#000000]/10">
               <span className="font-label-caption text-[10px] uppercase font-bold tracking-widest text-[#282914]">
-                MENU // STUDIO NAVIGATION
+                MENU // DURIOMIND
               </span>
-              <span className="font-label-caption text-[10px] text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-xs font-bold">
-                ACTIVE PIPELINE
+              <span className="font-label-caption text-[10px] text-[#282914] bg-[#c9c8a9] border border-[#282914]/20 px-2.5 py-0.5 rounded-full font-bold">
+                CUSTOM AI SYSTEMS
               </span>
             </div>
 
-            <nav className="flex flex-col gap-1 py-1">
-              {siteConfig.navItems.map((item) => (
+            <nav className="flex flex-col gap-1.5 py-1">
+              {siteConfig.navItems.map((item, idx) => (
                 <a
-                  key={item.label}
+                  key={item.href}
                   href={item.href}
-                  onClick={handleNavClick}
-                  className="flex items-center justify-between py-2.5 px-2 text-base font-semibold text-[#282914] border-b border-[#000000]/10 hover:bg-[#FFFFFF] rounded-xs transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center justify-between py-2.5 px-3.5 text-sm font-medium text-[#282914] rounded-full transition-colors ${
+                    idx === 0
+                      ? "bg-[#FFFFFF] border border-[#000000]/10 shadow-xs"
+                      : "hover:bg-[#FFFFFF]"
+                  }`}
                 >
                   <span>{item.label}</span>
-                  <Icon name="arrow_forward" size={16} className="text-[#282914]/70" />
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="shrink-0 text-[#282914]/70"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </a>
               ))}
             </nav>
@@ -130,14 +259,20 @@ export function Navbar() {
             <div className="pt-2 flex flex-col gap-2.5">
               <a
                 href="#contact"
-                onClick={handleNavClick}
-                className="w-full h-12 flex items-center justify-center rounded-xs bg-[#282914] text-[#F2F2F2] border border-[#000000] font-semibold text-sm hover:bg-[#000000] shadow-sm"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full h-11 flex items-center justify-center rounded-full bg-[#282914] text-[#F2F2F2] border border-[#000000] font-semibold text-sm hover:bg-[#000000] shadow-sm"
               >
-                Discuss Your Project
+                Book a Discovery Call
               </a>
-              <p className="text-center font-label-caption text-[11px] text-[#282914]/75">
-                Direct engineer response in &lt;24 hours.
-              </p>
+              <a
+                href={siteConfig.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] text-[#282914] border border-[#000000]/15 font-semibold text-sm hover:bg-[#c9c8a9]/40"
+              >
+                Chat on WhatsApp
+              </a>
             </div>
           </div>
         </div>

@@ -5,50 +5,51 @@ export interface NavItem {
 
 export const siteConfig = {
   name: "Duriomind",
-  tagline: "Your next digital move, built with clarity.",
+  brandSubline: "AI ENGINEERING",
+  eyebrow: "CUSTOM AI ENGINEERING & MANAGED SERVICES",
+  headline: "AI agents built around the way your business works.",
   description:
-    "Websites, custom software and AI-powered agents for businesses ready to work smarter. We plan the scope, shape the experience and build practical digital systems around the way your business works.",
-  logoUrl:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCmDfRZguiHqy_o7s5jZTR6-yJomT4z9PIQnj1j6GtTfAuHZxAl5OfSX6wLAfxKiLYF4LsuFMdEQstXla1dyzvOrKKpY6qNkKgZK6t4_UemMeb8OfxMLPcGsZUiJASInRBw5tJc3O70H_YIM2Y0rjlgmXYPF4vB7OAT_Za8B6cZYLvPJDzaK9FAMSqvEu4Nl76Qt1eFwTNcanf0SXryhAmUTPxF3bDEpedZnh5Chv-w6bgTZtUwEws",
-  footerLogoUrl:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuC9XOnj15X6wrh5RR_CjoYBje_lYLKf6Y8C8qFIZ9ZGRsPJxhLrcyhlvVT9Y8MRhwYVUz6qptZTFlLTiLg3lR3KBfEq4NE7O4cSQSD8B0c4PHcpK4AWcA5lm7mYSBxVpTcqcL4OI81bwsPm3qiN4BnvCUWmy9b-nN52dipTgBtRKKdkF8e6AafKsK6tUiV5tyUf-szY2xC3QLPf7OfqVuWGjVnDMXVJawtF8PNmgMWW9u3a8wkvQFM",
-  directEmail: "team@duriomind.com",
-  directDesk: "hello@duriomind.com",
-  slaLatency: "99.98% Latency Spec",
-  pipelineStatus: "SYS // RUNNING v2.4",
-  copyright: "© 2025 Duriomind. All rights reserved.",
-  motto: "Swiss Precision × Computational Intelligence",
+    "We design, build and manage intelligent AI agents that understand your business, communicate with your customers and execute real business workflows. From AI-powered voice and chat to custom business automation, we turn complex business requirements into reliable, connected AI systems.",
+  footerTagline: "Custom AI agents. Built around your business.",
+  directEmail: "duriomind@gmail.com",
+  phoneDisplay: "+91 9111951752",
+  phoneHref: "tel:+919111951752",
+  whatsappHref: "https://wa.me/919111951752",
+  copyright: "© 2026 Duriomind. All rights reserved.",
   navItems: [
-    { label: "Services", href: "#services" },
-    { label: "Projects", href: "#projects" },
-    { label: "Client Experience", href: "#experience" },
-    { label: "Process", href: "#process" },
-    { label: "Why Duriomind", href: "#why" },
+    { label: "Solutions", href: "#services" },
+    { label: "Industries", href: "#industries" },
+    { label: "How we work", href: "#architecture" },
     { label: "Pricing", href: "#pricing" },
+    { label: "FAQ", href: "#faq" },
   ] as NavItem[],
-  footerLinks: {
-    practice: [
-      { label: "Services", href: "#services" },
-      { label: "Projects", href: "#projects" },
-      { label: "Architecture", href: "#services" },
-      { label: "Pricing", href: "#pricing" },
-    ],
-    agency: [
-      { label: "Experience", href: "#experience" },
-      { label: "Process", href: "#process" },
-      { label: "Why Duriomind", href: "#why" },
-      { label: "Systems", href: "#faq" },
-    ],
-    engagement: [
-      { label: "Contact", href: "#contact" },
-      { label: "Project Brief", href: "#contact" },
-      { label: "AI Advisory", href: "#services" },
-      { label: "Direct Line", href: "mailto:team@duriomind.com" },
-    ],
-    systemSpecs: [
-      { label: "Studio Standards", href: "#process" },
-      { label: "Privacy & Terms", href: "#legal" },
-    ],
-  },
+  footerColumns: [
+    {
+      heading: "SOLUTIONS",
+      links: [
+        { label: "AI Voice Agents", href: "#services" },
+        { label: "AI Chat Agents", href: "#services" },
+        { label: "Workflow Automation", href: "#services" },
+        { label: "Custom Integrations", href: "#services" },
+      ],
+    },
+    {
+      heading: "INDUSTRIES",
+      links: [
+        { label: "Real Estate", href: "#industries" },
+        { label: "Hospitality", href: "#industries" },
+        { label: "Home Services", href: "#industries" },
+        { label: "E-commerce", href: "#industries" },
+      ],
+    },
+    {
+      heading: "COMPANY & CONNECT",
+      links: [
+        { label: "How We Work", href: "#architecture" },
+        { label: "Pricing", href: "#pricing" },
+        { label: "FAQ", href: "#faq" },
+        { label: "Book a Discovery Call", href: "#contact" },
+      ],
+    },
+  ],
 };
-

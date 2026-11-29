@@ -5,29 +5,53 @@ export interface FaqItem {
 
 export const faqData: FaqItem[] = [
   {
-    question: "What kind of projects do you take on?",
+    question: "What types of AI agents does Duriomind build?",
     answer:
-      "Business websites, landing pages, catalogue sites, custom portals, booking and subscription systems, AI agents and workflow automation. The final scope depends on your requirements.",
+      "We build custom AI voice agents, chat agents and business automation systems. These can support customer enquiries, lead qualification, appointment scheduling, information retrieval and approved business workflows.",
   },
   {
-    question: "How do you decide the price?",
+    question: "Do you build custom AI agents or use ready-made templates?",
     answer:
-      "We estimate based on the agreed features, complexity, integrations, delivery timeline and support requirements. You receive a written proposal before development begins.",
+      "We engineer solutions around your business requirements using reusable infrastructure, configurable components and custom integrations. The agent's behaviour, knowledge, workflows and connected systems are tailored to your business.",
   },
   {
-    question: "Can you connect existing tools?",
+    question: "Can AI agents work across multiple communication channels?",
     answer:
-      "Often, yes—when the relevant platform provides suitable access or APIs. Integration availability, provider fees and exact requirements are confirmed during discovery.",
+      "Depending on the project and available integrations, we can connect agents to WhatsApp, Instagram, Messenger, website chat and phone systems.",
   },
   {
-    question: "Do you provide maintenance after launch?",
+    question: "Can an AI agent understand our specific business?",
     answer:
-      "Support and ongoing maintenance can be discussed as a separate scope, with its coverage and fees documented before it starts.",
+      "Yes. Agents can use your approved business information, documents, FAQs, products, services and operating policies to provide context-aware responses.",
   },
   {
-    question: "How does a project begin?",
+    question: "Can AI agents perform actions, not just answer questions?",
     answer:
-      "We start with a discussion about your goals and requirements. After discovery, we provide a written proposal and project scope for approval.",
+      "Yes. We can integrate approved tools to create CRM records, check availability, schedule appointments, update information and trigger business workflows.",
+  },
+  {
+    question: "Can you integrate with our existing CRM and software?",
+    answer:
+      "We assess your current software, APIs and integration requirements before confirming what can be connected.",
+  },
+  {
+    question: "Can a human take over when an AI agent needs help?",
+    answer:
+      "Yes. We can configure escalation and human handoff mechanisms for complex, sensitive or unsupported situations.",
+  },
+  {
+    question: "How much does a custom AI agent cost?",
+    answer:
+      "Implementation prices start from $2,000 USD for chat agents, $2,750 USD for voice agents and $5,000 USD for connected AI business systems. Managed services and third-party usage are quoted separately.",
+  },
+  {
+    question: "How long does implementation take?",
+    answer:
+      "The timeline depends on workflow complexity, integrations, business knowledge and testing requirements. We provide a delivery plan after discovery.",
+  },
+  {
+    question: "Do you provide ongoing maintenance and support?",
+    answer:
+      "Yes. Managed services can include monitoring, troubleshooting, knowledge updates, agent evaluation and integration maintenance, according to your service agreement.",
   },
 ];
-

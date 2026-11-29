@@ -1,204 +1,85 @@
-"use client";
-
-import * as React from "react";
 import { siteConfig } from "@/data/site-config";
-import { Icon } from "@/components/ui/icon";
 
 export function HeroSection() {
-  const [activeStage, setActiveStage] = React.useState<number>(1);
-
-  const stages = [
-    { num: "01", name: "Intake", query: '"Ingest multi-channel webhook & extract schema."' },
-    { num: "02", name: "Process", query: '"Verify & dispatch booking synchronization."' },
-    { num: "03", name: "Dispatch", query: '"Trigger calendar invite + send SMS confirmation."' },
-  ];
-
   return (
-    <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 pb-14 lg:pt-16 lg:pb-20 border-b border-[#000000]">
-      <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column: Value Proposition */}
-        <div className="lg:col-span-7 flex flex-col items-start">
-          {/* Active Pipeline Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-[#000000] bg-[#F2F2F2] font-label-caption text-xs uppercase tracking-widest text-[#282914] mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#282914]" />
-            <span className="font-semibold">WEB · SOFTWARE · AI</span>
-            <span className="text-[#000000]/40 font-normal">|</span>
-            <span className="text-[11px] font-medium tracking-wider text-[#282914]/80">
-              ACTIVE PIPELINE
-            </span>
+    <section className="relative w-full overflow-hidden bg-[#F2F2F2]">
+      {/* Dotted Matrix Background Image */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-no-repeat bg-center bg-cover opacity-85 mix-blend-multiply [mask-image:radial-gradient(ellipse_90%_85%_at_50%_50%,#000000_55%,transparent_100%)]"
+        style={{ backgroundImage: "url('/hero-dots.webp')" }}
+        aria-hidden="true"
+      />
+
+      {/* Subtle Center Highlight for Crisp Typography Contrast */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_48%,rgba(242,242,242,0.55)_0%,transparent_100%)]"
+        aria-hidden="true"
+      />
+
+      <div className="site-frame relative z-10 px-4 sm:px-8 lg:px-12 pt-20 pb-24 lg:pt-28 lg:pb-32">
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
+          {/* Eyebrow Pill Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#000000]/15 bg-[#FFFFFF] shadow-xs font-label-caption text-[11px] uppercase tracking-widest text-[#282914] mb-7">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#282914]" />
+            <span className="font-semibold">{siteConfig.eyebrow}</span>
           </div>
 
-          {/* Main Headline */}
-          <h1 className="font-display-hero text-display-hero text-[#282914] tracking-tight mb-5 leading-[1.05]">
-            {siteConfig.tagline}
+          {/* Centered Display Headline */}
+          <h1 className="font-display-hero text-[clamp(2.25rem,5vw+0.5rem,4rem)] text-[#282914] tracking-[-0.035em] leading-[1.06] mb-6">
+            {siteConfig.headline}
           </h1>
 
-          {/* Value Prop Description */}
-          <p className="font-body-lg text-body-lg text-[#282914]/90 max-w-xl mb-7 leading-relaxed">
+          {/* Centered Value Prop Description */}
+          <p className="font-body-lg text-[16px] sm:text-[18px] text-[#282914]/75 max-w-2xl mx-auto mb-9 leading-relaxed">
             {siteConfig.description}
           </p>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-8">
+          {/* Centered Action CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded bg-[#282914] text-[#F2F2F2] border border-[#000000] font-label-btn text-label-btn hover:bg-[#000000] transition-colors shadow-xs active:scale-[0.98]"
+              className="group inline-flex items-center justify-center gap-2 px-6 h-11 rounded-lg bg-[#282914] text-[#F2F2F2] border border-[#282914] font-label-btn text-sm font-semibold hover:bg-[#000000] transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98]"
             >
-              <span>Discuss Your Project</span>
-              <Icon name="arrow_forward" size={16} />
+              <span>Book a Discovery Call</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 transition-transform duration-180 group-hover:translate-x-1"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </a>
             <a
               href="#services"
-              className="inline-flex items-center justify-center px-7 h-12 rounded bg-[#F2F2F2] text-[#282914] border border-[#000000] font-label-btn text-label-btn hover:bg-[#282914] hover:text-[#F2F2F2] transition-colors"
+              className="group inline-flex items-center justify-center gap-1.5 px-6 h-11 rounded-lg bg-[#FFFFFF] text-[#282914] border border-[#000000]/15 font-label-btn text-sm font-semibold hover:bg-[#c9c8a9]/35 hover:border-[#282914]/40 transition-all duration-200 shadow-xs active:scale-[0.98]"
             >
-              Explore Services
+              <span>Explore Our Solutions</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 opacity-70 transition-transform duration-180 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </a>
-          </div>
-
-          {/* Trust Ticker Badges */}
-          <div className="w-full border-t border-[#000000]/20 pt-4 flex flex-wrap items-center gap-y-2 gap-x-4 font-label-caption text-xs uppercase tracking-wider text-[#282914]">
-            <div className="flex items-center gap-1.5">
-              <Icon name="check_circle" size={15} className="text-[#282914]" />
-              <span className="font-medium">Fixed Scopes</span>
-            </div>
-            <span className="text-[#000000]/30 font-bold">·</span>
-            <div className="flex items-center gap-1.5">
-              <Icon name="terminal" size={15} className="text-[#282914]" />
-              <span className="font-medium">Production-Grade Systems</span>
-            </div>
-            <span className="text-[#000000]/30 font-bold">·</span>
-            <div className="flex items-center gap-1.5">
-              <Icon name="handshake" size={15} className="text-[#282914]" />
-              <span className="font-medium">100% Direct Engineering</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Column: Studio Architecture Widget */}
-        <div className="lg:col-span-5 relative w-full flex items-center justify-center">
-          <div className="w-full rounded border border-[#000000] bg-[#F2F2F2] p-4 sm:p-5 flex flex-col gap-3.5 shadow-sm">
-            {/* Window Controls & Telemetry Latency */}
-            <div className="flex items-center justify-between border-b border-[#000000]/20 pb-3">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full border border-[#000000] bg-[#282914]" />
-                <span className="w-2.5 h-2.5 rounded-full border border-[#000000] bg-[#F2F2F2]" />
-                <span className="w-2.5 h-2.5 rounded-full border border-[#000000] bg-[#F2F2F2]" />
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="px-2 py-0.5 rounded border border-[#000000] bg-[#F2F2F2] font-label-caption text-[10px] font-semibold uppercase tracking-wider text-[#282914]">
-                  {siteConfig.pipelineStatus}
-                </span>
-                <span className="font-label-caption text-[10px] uppercase tracking-wider text-[#282914]/70">
-                  LATENCY 14ms
-                </span>
-              </div>
-            </div>
-
-            {/* Workflow Pipeline Card */}
-            <div className="rounded border border-[#000000] bg-[#F2F2F2] p-3 flex flex-col gap-2.5">
-              <div className="flex items-center justify-between">
-                <span className="font-label-caption text-[11px] uppercase tracking-wider font-bold text-[#282914]">
-                  WORKFLOW PIPELINE
-                </span>
-                <span className="px-2 py-0.5 rounded bg-[#282914] text-[#F2F2F2] font-label-caption text-[9px] font-semibold uppercase tracking-widest">
-                  SYNC ACTIVE
-                </span>
-              </div>
-
-              {/* 3 Interactive Pipeline Stages */}
-              <div className="grid grid-cols-3 gap-2 text-center text-xs py-1">
-                {stages.map((stage, idx) => {
-                  const isSelected = activeStage === idx;
-                  return (
-                    <button
-                      key={stage.num}
-                      type="button"
-                      onClick={() => setActiveStage(idx)}
-                      className={`border border-[#000000] rounded p-1.5 transition-colors cursor-pointer ${
-                        isSelected
-                          ? "bg-[#282914] text-[#F2F2F2]"
-                          : "bg-[#F2F2F2] text-[#282914] hover:bg-[#FFFFFF]"
-                      }`}
-                    >
-                      <span
-                        className={`block text-[9px] uppercase tracking-wider font-label-caption ${
-                          isSelected ? "text-[#F2F2F2]/70" : "text-[#282914]/70"
-                        }`}
-                      >
-                        STAGE {stage.num}
-                      </span>
-                      <span className="font-bold text-[11px]">{stage.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] font-label-caption text-[#282914]/80 pt-1 border-t border-[#000000]/10">
-                <span>Throughput Rate</span>
-                <span className="font-bold text-[#282914]">99.98% SUCCESS</span>
-              </div>
-            </div>
-
-            {/* Autonomous Agent Runtime Box */}
-            <div className="rounded border border-[#000000] bg-[#282914] text-[#F2F2F2] p-3 flex flex-col gap-2">
-              <div className="flex items-center justify-between border-b border-[#F2F2F2]/20 pb-1.5">
-                <div className="flex items-center gap-1.5">
-                  <Icon name="terminal" size={14} className="text-[#F2F2F2]" />
-                  <span className="font-label-caption text-[10px] uppercase tracking-widest font-semibold text-[#F2F2F2]">
-                    AUTONOMOUS AGENT RUNTIME
-                  </span>
-                </div>
-                <span className="font-label-caption text-[9px] px-1.5 py-0.5 rounded border border-[#F2F2F2]/30 uppercase text-[#F2F2F2]">
-                  AGENT // SYNC
-                </span>
-              </div>
-
-              <div className="rounded bg-[#F2F2F2] text-[#282914] border border-[#000000] p-2 text-xs">
-                <span className="block font-label-caption text-[9px] uppercase font-bold tracking-wider text-[#282914]/70 mb-0.5">
-                  QUERY:
-                </span>
-                <span className="font-body-md text-xs leading-tight block">
-                  {stages[activeStage].query}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5 text-xs text-[#F2F2F2]">
-                <Icon name="check_circle" size={14} className="text-emerald-400" />
-                <span className="font-label-caption text-[11px] text-[#F2F2F2]/90 leading-tight">
-                  Output: 3 actions queued · Webhook connected
-                </span>
-              </div>
-            </div>
-
-            {/* Servixo Dispatch Console */}
-            <div className="rounded border border-[#000000] bg-[#F2F2F2] p-3 flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <Icon name="view_quilt" size={14} className="text-[#282914]" />
-                  <span className="font-label-caption text-[11px] uppercase tracking-wider font-bold text-[#282914]">
-                    Servixo Dispatch v1.2
-                  </span>
-                </div>
-                <span className="font-label-caption text-[10px] font-bold text-[#282914]">
-                  PROD LIVE
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="border border-[#000000] rounded p-2 bg-[#F2F2F2] flex items-center justify-between">
-                  <span className="font-label-caption text-[10px] uppercase text-[#282914]/70">
-                    Daily Quota
-                  </span>
-                  <span className="font-bold text-[#282914]">14/14</span>
-                </div>
-                <div className="border border-[#000000] rounded p-2 bg-[#282914] text-[#F2F2F2] flex items-center justify-between">
-                  <span className="font-label-caption text-[10px] uppercase text-[#F2F2F2]/70">
-                    State
-                  </span>
-                  <span className="font-bold text-[#F2F2F2]">OPTIMAL</span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

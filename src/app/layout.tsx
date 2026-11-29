@@ -1,28 +1,41 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-next-inter",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Duriomind — Premium Software & AI Engineering Studio",
+  title: "Duriomind | Custom AI Agents & Business Automation",
   description:
-    "Websites, custom business software, and AI-powered agents built with Swiss precision and computational clarity. Scoped with certainty, delivered directly by senior engineers.",
+    "Duriomind designs, builds and manages custom AI voice agents, chat agents and business automation systems tailored to your business.",
   keywords: [
     "Duriomind",
-    "software agency",
-    "AI agents",
-    "custom software",
-    "web development",
+    "custom AI agents",
+    "AI voice agents",
+    "AI chat agents",
     "business automation",
-    "Next.js",
+    "custom AI engineering",
   ],
-  icons: {
-    icon: "https://lh3.googleusercontent.com/aida-public/AB6AXuCmDfRZguiHqy_o7s5jZTR6-yJomT4z9PIQnj1j6GtTfAuHZxAl5OfSX6wLAfxKiLYF4LsuFMdEQstXla1dyzvOrKKpY6qNkKgZK6t4_UemMeb8OfxMLPcGsZUiJASInRBw5tJc3O70H_YIM2Y0rjlgmXYPF4vB7OAT_Za8B6cZYLvPJDzaK9FAMSqvEu4Nl76Qt1eFwTNcanf0SXryhAmUTPxF3bDEpedZnh5Chv-w6bgTZtUwEws",
+  alternates: {
+    canonical: "https://duriomind.com/",
+  },
+  openGraph: {
+    title: "AI Agents Built Around Your Business | Duriomind",
+    description:
+      "Custom AI agents, voice automation and connected business workflows. From engineering to deployment and ongoing management.",
+    url: "https://duriomind.com/",
+    type: "website",
   },
 };
 
@@ -32,13 +45,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth antialiased`}>
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,400..600,0..1,0&display=swap"
-        />
-      </head>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth antialiased`}
+    >
       <body className="min-h-screen bg-[#F2F2F2] text-[#1a1c1c] font-sans flex flex-col selection:bg-[#282914] selection:text-[#F2F2F2]">
         {children}
       </body>

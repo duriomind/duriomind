@@ -1,73 +1,60 @@
 export interface PricingTier {
-  id: string;
-  badge: string;
-  number: string;
   title: string;
-  description: string;
   price: string;
-  priceSuffix?: string;
-  priceSubtitle: string;
-  features: string[];
-  ctaLabel: string;
-  ctaHref: string;
+  currency: string;
+  summary: string;
+  description: string;
   featured?: boolean;
+  badge?: string;
+  features: string[];
 }
 
-export const pricingTiersData: PricingTier[] = [
+export const pricingTiers: PricingTier[] = [
   {
-    id: "sprint",
-    badge: "FIXED SCOPE · 3–5 WEEKS",
-    number: "01 / 03",
-    title: "Sprint & MVP Build",
-    description: "For new products, MVPs, and focused digital tools.",
-    price: "From $4,500",
-    priceSubtitle: "Fixed deliverable",
+    title: "Custom AI Chat Agent",
+    price: "$2,000",
+    currency: "USD",
+    summary: "Implementation from $2,000 · Managed operation from $400/month",
+    description:
+      "Business-aware chat automation across your website or supported messaging channels.",
     features: [
-      "Full product discovery & architecture blueprint",
-      "Modern frontend + backend API engineering",
-      "Database schema design & cloud deployment",
-      "Complete handover with 14-day warranty & documentation",
+      "Business-specific AI agent.",
+      "Knowledge-base configuration.",
+      "Agreed messaging or website integration.",
+      "Customer enquiry handling & human handoff configuration.",
+      "Monitoring and agreed maintenance.",
     ],
-    ctaLabel: "Scope an MVP Build",
-    ctaHref: "#contact",
   },
   {
-    id: "custom",
-    badge: "MOST SOUGHT · 6–10 WEEKS",
-    number: "02 / 03",
-    title: "Custom Systems & AI",
+    title: "Custom AI Voice Agent",
+    price: "$2,750",
+    currency: "USD",
+    summary: "Implementation from $2,750 · Managed operation from $550/month",
     description:
-      "For custom business software, client portals, and bespoke AI agents.",
-    price: "From $8,500",
-    priceSubtitle: "Milestone-based",
-    features: [
-      "End-to-end custom web portal or workflow engine",
-      "Custom AI assistant / agent integration & qualification logic",
-      "Role-based access control, billing/CRM/WhatsApp webhooks",
-      "Staging reviews, user acceptance testing & post-launch support",
-    ],
-    ctaLabel: "Discuss Custom Solution",
-    ctaHref: "#contact",
+      "Dedicated voice AI for inbound calls, lead qualification and call routing.",
     featured: true,
+    badge: "MOST POPULAR",
+    features: [
+      "Custom AI voice agent.",
+      "Business knowledge and call instructions.",
+      "Inbound call handling, lead qualification & call routing.",
+      "Agreed business-system integrations.",
+      "Monitoring and performance reviews.",
+    ],
   },
   {
-    id: "retainer",
-    badge: "ONGOING PARTNERSHIP · MONTHLY",
-    number: "03 / 03",
-    title: "Advisory & Dedicated Sprint",
+    title: "Connected AI Business System",
+    price: "$5,000",
+    currency: "USD",
+    summary: "Implementation from $5,000 · Managed operation from $850/month",
     description:
-      "For teams needing continuous engineering, optimization, and technical direction.",
-    price: "From $3,800",
-    priceSuffix: "/mo",
-    priceSubtitle: "Dedicated capacity",
+      "Multi-channel voice & chat agents connected directly to your CRM and operations.",
     features: [
-      "Dedicated fractional senior engineering & architecture time",
-      "Rapid iteration on existing systems, features & automations",
-      "Weekly syncs, async ticket progress & direct collaboration",
-      "Pause or adjust scope at the end of each billing cycle",
+      "Multiple AI agents or channels (voice & chat).",
+      "Business-specific workflows.",
+      "CRM and calendar integrations.",
+      "Centralised agent management.",
+      "Monitoring and ongoing optimisation.",
     ],
-    ctaLabel: "Explore Retainer",
-    ctaHref: "#contact",
   },
 ];
-
