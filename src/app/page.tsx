@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="w-full bg-[#F2F2F2] pt-16 flex flex-col flex-1">
+      <main className="w-full bg-canvas pt-16 flex flex-col flex-1">
         <HeroSection />
         <ServicesSection />
         <IndustriesSection />
