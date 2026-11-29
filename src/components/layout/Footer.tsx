@@ -3,7 +3,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[#41407ff] text-[#F2F2F2] overflow-hidden relative">
+    <footer className="w-full bg-[#14140aff] text-[#F2F2F2] overflow-hidden relative">
       <div className="site-frame site-frame-dark pt-16 px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12">
           {/* Brand Info & Direct Contact */}
