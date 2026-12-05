@@ -3,18 +3,48 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[#14140aff] text-[#F2F2F2] overflow-hidden relative">
-      <div className="site-frame site-frame-dark pt-16 px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12">
+    <footer className="w-full bg-[#282914] text-[#F2F2F2] overflow-hidden relative">
+      {/* Illustrated Showcase Backdrop */}
+      <div
+        className="pointer-events-none select-none absolute inset-x-0 bottom-0 w-full aspect-[16/9] min-h-[220px] max-h-[820px]"
+        aria-hidden="true"
+      >
+        <div
+          className="absolute inset-0 bg-cover bg-bottom bg-no-repeat"
+          style={{ backgroundImage: "url('/footer-bg.webp')" }}
+        />
+
+        {/* Top Dark Gradient Blending Into Header Columns */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, #282914 0%, rgba(40,41,20,0.88) 12%, rgba(40,41,20,0) 34%)",
+          }}
+        />
+
+        {/* Bottom Scrim for Copyright & Contact Legibility */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(40,41,20,0) 72%, rgba(40,41,20,0.72) 88%, rgba(40,41,20,0.94) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Framed Content Overlay (Links Top + Showcase Breathing Band + Bottom Meta) */}
+      <div className="relative z-20 site-frame site-frame-dark pt-14 sm:pt-16 px-4 sm:px-8 lg:px-12 flex flex-col justify-between min-h-[560px] sm:min-h-[680px] lg:min-h-[800px]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-8">
           {/* Brand Info & Direct Contact */}
           <div className="md:col-span-5 lg:col-span-4 flex flex-col items-start">
             <BrandLogo variant="dark" />
 
-            <p className="font-body-md text-[13.5px] text-[#F2F2F2]/75 max-w-xs leading-relaxed mt-4">
+            <p className="font-body-md text-[13.5px] text-[#F2F2F2]/80 max-w-xs leading-relaxed mt-4">
               {siteConfig.footerTagline}
             </p>
 
-            <div className="mt-6 flex flex-col gap-2.5 font-mono text-xs text-[#F2F2F2]/80">
+            <div className="mt-6 flex flex-col gap-2.5 font-mono text-xs text-[#F2F2F2]/85">
               <a
                 href={`mailto:${siteConfig.directEmail}`}
                 className="inline-flex items-center gap-2.5 hover:text-[#F2F2F2] transition-colors"
@@ -97,7 +127,7 @@ export function Footer() {
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="footer-link text-[#F2F2F2]/70 hover:text-[#F2F2F2] transition-colors"
+                        className="footer-link text-[#F2F2F2]/80 hover:text-[#F2F2F2] transition-colors"
                       >
                         {link.label}
                       </a>
@@ -109,22 +139,15 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Showcase Spacer Band */}
+        <div className="h-[210px] sm:h-[340px] lg:h-[440px]" aria-hidden="true" />
+
         {/* Bottom Meta Row */}
-        <div className="pt-6 pb-8 border-t border-[#F2F2F2]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-label-caption text-xs text-[#F2F2F2]/55">
+        <div className="pt-5 pb-6 border-t border-[#F2F2F2]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-label-caption text-xs text-[#F2F2F2]/75">
           <p className="tracking-wide">{siteConfig.copyright}</p>
           <p className="tracking-wide">
             {siteConfig.directEmail} · {siteConfig.phoneDisplay}
           </p>
-        </div>
-      </div>
-
-      {/* Oversized Cropped Watermark Wordmark */}
-      <div
-        className="site-frame site-frame-dark px-4 sm:px-8 lg:px-12 pt-2 select-none pointer-events-none"
-        aria-hidden="true"
-      >
-        <div className="brand-wordmark text-center tracking-[-0.045em] leading-[0.78] text-[#c9c8a9]/[0.14] text-[clamp(4.25rem,17.2vw,14rem)] whitespace-nowrap translate-y-[12%]">
-          {siteConfig.name}
         </div>
       </div>
     </footer>
