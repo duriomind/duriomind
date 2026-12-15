@@ -8,7 +8,7 @@ interface BrandLogoProps {
 export function BrandLogo({ variant = "light" }: BrandLogoProps) {
   const boxClass =
     variant === "cobalt"
-      ? "w-[30px] h-[30px] rounded-[8px] bg-[#0C2359]/85 border border-[#F5EFE0]/30 flex items-center justify-center p-[5px] shrink-0 text-[#F5EFE0]"
+      ? "w-[30px] h-[30px] rounded-[8px] bg-[#0B3260]/80 border border-[#F5EFE0]/35 flex items-center justify-center p-[5px] shrink-0 text-[#F5EFE0]"
       : variant === "orange"
         ? "w-[30px] h-[30px] rounded-[8px] bg-[#EA580C] flex items-center justify-center p-[5px] shrink-0 text-[#F9FCFB]"
         : variant === "dark"
