@@ -32,7 +32,7 @@ export default function Home() {
         <div className="section-divider" aria-hidden="true" />
         <ContactSection />
       </main>
-      <div className="section-divider section-divider-dark" aria-hidden="true" />
+      <div className="section-divider" aria-hidden="true" />
       <Footer />
       <BackToTopButton />
     </>

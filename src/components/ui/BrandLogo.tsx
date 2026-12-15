@@ -2,11 +2,27 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site-config";
 
 interface BrandLogoProps {
-  variant?: "light" | "dark";
+  variant?: "light" | "dark" | "orange" | "cobalt";
 }
 
 export function BrandLogo({ variant = "light" }: BrandLogoProps) {
-  const isDark = variant === "dark";
+  const boxClass =
+    variant === "cobalt"
+      ? "w-[30px] h-[30px] rounded-[8px] bg-[#0C2359]/85 border border-[#F5EFE0]/30 flex items-center justify-center p-[5px] shrink-0 text-[#F5EFE0]"
+      : variant === "orange"
+        ? "w-[30px] h-[30px] rounded-[8px] bg-[#EA580C] flex items-center justify-center p-[5px] shrink-0 text-[#F9FCFB]"
+        : variant === "dark"
+          ? "w-[30px] h-[30px] rounded-[8px] bg-[#F2F2F2]/10 border border-[#F2F2F2]/20 flex items-center justify-center p-[5px] shrink-0 text-[#F2F2F2]"
+          : "w-[30px] h-[30px] rounded-[8px] bg-[#282914] flex items-center justify-center p-[5px] shrink-0 text-[#F2F2F2]";
+
+  const textClass =
+    variant === "cobalt"
+      ? "text-[#F5EFE0]"
+      : variant === "orange"
+        ? "text-[#EA580C]"
+        : variant === "dark"
+          ? "text-[#F2F2F2]"
+          : "text-[#282914]";
 
   return (
     <Link
@@ -14,13 +30,7 @@ export function BrandLogo({ variant = "light" }: BrandLogoProps) {
       className="inline-flex items-center gap-2.5 group focus:outline-none shrink-0 transition-opacity duration-180 hover:opacity-85"
       aria-label="Duriomind Home"
     >
-      <span
-        className={
-          isDark
-            ? "w-[30px] h-[30px] rounded-[8px] bg-[#F2F2F2]/10 border border-[#F2F2F2]/20 flex items-center justify-center p-[5px] shrink-0 text-[#F2F2F2]"
-            : "w-[30px] h-[30px] rounded-[8px] bg-[#282914] flex items-center justify-center p-[5px] shrink-0 text-[#F2F2F2]"
-        }
-      >
+      <span className={boxClass}>
         <svg
           viewBox="112 132 759 759"
           fill="none"
@@ -38,11 +48,7 @@ export function BrandLogo({ variant = "light" }: BrandLogoProps) {
           />
         </svg>
       </span>
-      <span
-        className={`brand-wordmark text-[21px] leading-none -mt-[1px] ${
-          isDark ? "text-[#F2F2F2]" : "text-[#282914]"
-        }`}
-      >
+      <span className={`brand-wordmark text-[21px] leading-none -mt-[1px] ${textClass}`}>
         {siteConfig.name}
       </span>
     </Link>
