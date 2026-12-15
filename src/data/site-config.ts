@@ -6,7 +6,7 @@ export interface NavItem {
 export const siteConfig = {
   name: "Duriomind",
   brandSubline: "AI ENGINEERING",
-  eyebrow: "CUSTOM AI ENGINEERING & MANAGED SERVICES",
+  eyebrow: "AI ENGINEERING FOR BUSINESS OPERATIONS",
   headline: "AI agents built around the way your business works.",
   description:
     "We design, build and manage intelligent AI agents that understand your business, communicate with your customers and execute real business workflows. From AI-powered voice and chat to custom business automation, we turn complex business requirements into reliable, connected AI systems.",
