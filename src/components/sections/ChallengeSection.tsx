@@ -103,17 +103,18 @@ const challenges = [
 
 export function ChallengeSection() {
   return (
-    <section className="w-full bg-[#F2F2F2] scroll-mt-16" id="challenge">
+    <section className="w-full bg-[#F4F7FA] scroll-mt-16" id="challenge">
       <div className="site-frame px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
         <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-14">
-          <span className="font-label-caption text-xs uppercase tracking-widest text-[#282914] block mb-2 font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#19446A]" />
             THE CHALLENGE
           </span>
-          <h2 className="font-heading-section text-heading-section text-[#282914] tracking-tight mb-3">
+          <h2 className="font-heading-section text-heading-section text-[#071B2B] tracking-tight mb-3">
             Your business doesn&apos;t need another tool. It needs systems that
             work together.
           </h2>
-          <p className="font-body-lg text-body-lg text-[#282914]/80">
+          <p className="font-body-lg text-body-lg text-[#071B2B]/80">
             Disconnected software and manual follow-ups slow down response
             times. We connect your customer channels, CRM and daily operations
             around one workflow.
@@ -124,26 +125,26 @@ export function ChallengeSection() {
           {challenges.map((item) => (
             <div
               key={item.code}
-              className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#000000]/12 flex flex-col justify-between shadow-xs hover:border-[#282914]/35 transition-colors duration-200"
+              className="group p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#071B2B]/12 flex flex-col justify-between shadow-xs hover:border-[#11503F] transition-colors duration-200"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-label-caption text-[11px] uppercase tracking-wider font-bold text-[#282914]/65">
+                  <span className="font-label-caption text-[11px] uppercase tracking-wider font-bold text-[#19446A] group-hover:text-[#11503F] transition-colors">
                     {item.code}
                   </span>
-                  <span className="w-8 h-8 rounded-lg bg-[#F2F2F2] border border-[#000000]/10 flex items-center justify-center text-[#282914]">
+                  <span className="w-8 h-8 rounded-lg bg-[#071B2B] border border-[#19446A] flex items-center justify-center text-[#FFFFFF] group-hover:bg-[#11503F] group-hover:border-[#11503F] transition-colors">
                     {item.icon}
                   </span>
                 </div>
-                <h3 className="font-heading-card text-xl font-semibold text-[#282914] mb-2">
+                <h3 className="font-heading-card text-xl font-semibold text-[#071B2B] mb-2">
                   {item.title}
                 </h3>
-                <p className="font-body-md text-sm text-[#282914]/80 leading-relaxed mb-5">
+                <p className="font-body-md text-sm text-[#071B2B]/80 leading-relaxed mb-5">
                   {item.description}
                 </p>
               </div>
-              <div className="pt-3.5 border-t border-[#000000]/10 flex items-center gap-2 text-xs font-medium text-[#282914]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#282914]" />
+              <div className="pt-3.5 border-t border-[#071B2B]/10 flex items-center gap-2 text-xs font-medium text-[#071B2B]">
+                <span className="w-2 h-2 rounded-full bg-[#19446A] ring-2 ring-[#6594AA]/30 shrink-0" />
                 <span>{item.resolution}</span>
               </div>
             </div>

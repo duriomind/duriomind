@@ -79,7 +79,7 @@ export function Navbar() {
       {/* Global Scroll Progress Bar */}
       <div
         id="scroll-progress-bar"
-        className="fixed left-0 top-0 z-[100] h-[3px] w-full origin-left bg-[#282914] pointer-events-none"
+        className="fixed left-0 top-0 z-[100] h-[3px] w-full origin-left bg-[#19446A] pointer-events-none"
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
@@ -89,17 +89,17 @@ export function Navbar() {
         id="main-navbar"
         className={`fixed top-0 left-0 w-full z-50 border-b transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "h-[68px] border-[#000000]/10 bg-[#F2F2F2]/95 backdrop-blur-md shadow-xs"
-            : "h-[80px] border-transparent bg-[#F2F2F2]/80 backdrop-blur-xs"
+            ? "h-[68px] border-[#071B2B]/12 bg-[#FFFFFF]/95 backdrop-blur-md shadow-xs"
+            : "h-[80px] border-transparent bg-[#F4F7FA]/85 backdrop-blur-xs"
         }`}
       >
         <div className="site-frame px-4 sm:px-8 lg:px-10 h-full flex items-center justify-between gap-4">
-          <BrandLogo variant="light" />
+          <BrandLogo variant="primary" />
 
           {/* Desktop Segmented Pill Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#282914]/[0.06] border border-[#000000]/[0.07]"
+            className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#071B2B]/[0.05] border border-[#071B2B]/[0.08]"
           >
             {siteConfig.navItems.map((item) => {
               const isActive = activeHref === item.href;
@@ -108,10 +108,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setActiveHref(item.href)}
-                  className={`nav-pill-link nav-underline px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-180 ${
+                  className={`nav-pill-link px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-180 ${
                     isActive
-                      ? "bg-[#FFFFFF] text-[#282914] shadow-xs"
-                      : "text-[#282914]/70 hover:text-[#282914]"
+                      ? "bg-[#071B2B] text-[#FFFFFF] shadow-xs hover:bg-[#11503F]"
+                      : "nav-underline text-[#071B2B]/75 hover:text-[#11503F] hover:bg-[#11503F]/10"
                   }`}
                 >
                   {item.label}
@@ -126,7 +126,7 @@ export function Navbar() {
               id="mobile-menu-toggle"
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center p-2 rounded-full text-[#282914] hover:bg-[#282914]/10 transition-colors focus:outline-none cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center p-2 rounded-full text-[#071B2B] hover:bg-[#11503F]/12 hover:text-[#11503F] transition-colors focus:outline-none cursor-pointer"
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -170,7 +170,7 @@ export function Navbar() {
 
             <a
               href="#contact"
-              className="group inline-flex items-center justify-center gap-1.5 px-5 h-10 rounded-full bg-[#FFFFFF] text-[#282914] border border-[#000000]/15 font-medium text-[13.5px] hover:bg-[#282914] hover:text-[#F2F2F2] hover:border-[#282914] transition-all duration-200 shadow-xs active:scale-[0.98]"
+              className="group inline-flex items-center justify-center gap-1.5 px-5 h-10 rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-[13.5px] hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] transition-all duration-200 shadow-xs active:scale-[0.98]"
             >
               <span className="hidden sm:inline">Book a Discovery Call</span>
               <span className="sm:hidden">Let&apos;s Talk</span>
@@ -200,7 +200,7 @@ export function Navbar() {
         id="mobile-drawer-overlay"
         style={{ top: scrolled ? "68px" : "80px" }}
         onClick={() => setMobileMenuOpen(false)}
-        className={`fixed inset-0 z-40 bg-[#000000]/50 backdrop-blur-xs transition-opacity lg:hidden ${
+        className={`fixed inset-0 z-40 bg-[#071B2B]/50 backdrop-blur-xs transition-opacity lg:hidden ${
           mobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -209,16 +209,16 @@ export function Navbar() {
         <div
           id="mobile-drawer-panel"
           onClick={(e) => e.stopPropagation()}
-          className={`w-full bg-[#F2F2F2] px-5 py-6 shadow-2xl transition-transform duration-250 ease-out rounded-b-2xl ${
+          className={`w-full bg-[#F4F7FA] px-5 py-6 shadow-2xl transition-transform duration-250 ease-out rounded-b-2xl ${
             mobileMenuOpen ? "translate-y-0" : "-translate-y-full"
           }`}
         >
           <div className="flex flex-col gap-4 max-w-[390px] mx-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#000000]/10">
-              <span className="font-label-caption text-[10px] uppercase font-bold tracking-widest text-[#282914]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#071B2B]/10">
+              <span className="font-label-caption text-[10px] uppercase font-bold tracking-widest text-[#071B2B]">
                 MENU // DURIOMIND
               </span>
-              <span className="font-label-caption text-[10px] text-[#282914] bg-[#c9c8a9] border border-[#282914]/20 px-2.5 py-0.5 rounded-full font-bold">
+              <span className="font-label-caption text-[10px] text-[#071B2B] bg-[#6594AA]/20 border border-[#19446A]/25 px-2.5 py-0.5 rounded-full font-bold">
                 CUSTOM AI SYSTEMS
               </span>
             </div>
@@ -229,10 +229,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between py-2.5 px-3.5 text-sm font-medium text-[#282914] rounded-full transition-colors ${
+                  className={`group flex items-center justify-between py-2.5 px-3.5 text-sm font-medium text-[#071B2B] rounded-full transition-colors ${
                     idx === 0
-                      ? "bg-[#FFFFFF] border border-[#000000]/10 shadow-xs"
-                      : "hover:bg-[#FFFFFF]"
+                      ? "bg-[#FFFFFF] border border-[#19446A]/45 shadow-xs hover:bg-[#11503F] hover:text-[#FFFFFF] hover:border-[#11503F]"
+                      : "hover:bg-[#11503F] hover:text-[#FFFFFF]"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -246,7 +246,7 @@ export function Navbar() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="shrink-0 text-[#282914]/70"
+                    className="shrink-0 text-[#19446A] group-hover:text-[#FFFFFF] transition-colors"
                     aria-hidden="true"
                   >
                     <path d="M5 12h14" />
@@ -260,7 +260,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full h-11 flex items-center justify-center rounded-full bg-[#282914] text-[#F2F2F2] border border-[#000000] font-semibold text-sm hover:bg-[#000000] shadow-sm"
+                className="w-full h-11 flex items-center justify-center rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-sm hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] shadow-sm transition-colors"
               >
                 Book a Discovery Call
               </a>
@@ -269,7 +269,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] text-[#282914] border border-[#000000]/15 font-semibold text-sm hover:bg-[#c9c8a9]/40"
+                className="w-full h-11 flex items-center justify-center rounded-full bg-[#FFFFFF] text-[#071B2B] border border-[#071B2B]/15 font-semibold text-sm hover:bg-[#11503F] hover:text-[#FFFFFF] hover:border-[#11503F] transition-colors"
               >
                 Chat on WhatsApp
               </a>

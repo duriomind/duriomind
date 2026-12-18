@@ -88,13 +88,14 @@ export function ServicesSection() {
     <section className="w-full bg-[#FFFFFF] scroll-mt-16" id="services">
       <div className="site-frame px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
         <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-16">
-          <span className="font-label-caption text-xs uppercase tracking-widest text-[#282914] block mb-2 font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#19446A]" />
             OUR CAPABILITIES
           </span>
-          <h2 className="font-heading-section text-heading-section text-[#282914] tracking-tight mb-3">
+          <h2 className="font-heading-section text-heading-section text-[#071B2B] tracking-tight mb-3">
             Intelligent agents. Connected workflows. Custom engineered.
           </h2>
-          <p className="font-body-lg text-body-lg text-[#282914]/85">
+          <p className="font-body-lg text-body-lg text-[#071B2B]/80">
             We build AI-powered systems that do more than generate responses.
             They understand business context, connect with existing software and
             execute approved business tasks.
@@ -107,57 +108,57 @@ export function ServicesSection() {
             <a
               key={item.code}
               href="#contact"
-              className="group rounded-2xl border border-[#000000]/12 bg-[#F2F2F2]/75 p-6 sm:p-8 flex flex-col justify-between h-full shadow-xs hover:-translate-y-1 hover:border-[#282914]/50 hover:bg-[#FFFFFF] hover:shadow-md transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.995]"
+              className="group rounded-2xl border border-[#071B2B]/12 bg-[#F4F7FA]/85 p-6 sm:p-8 flex flex-col justify-between h-full shadow-xs hover:-translate-y-1 hover:border-[#11503F] hover:bg-[#FFFFFF] hover:shadow-md transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.995]"
             >
               <div>
                 {/* Header Bar */}
-                <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-[#000000]/10">
+                <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-[#071B2B]/10">
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-xl bg-[#FFFFFF] border border-[#000000]/12 flex items-center justify-center text-[#282914] group-hover:bg-[#282914] group-hover:text-[#F2F2F2] group-hover:border-[#282914] transition-colors duration-200">
+                    <span className="w-10 h-10 rounded-xl bg-[#071B2B] border border-[#19446A] flex items-center justify-center text-[#FFFFFF] group-hover:bg-[#11503F] group-hover:border-[#11503F] transition-colors duration-200">
                       <CapabilityIcon type={item.icon} />
                     </span>
-                    <span className="font-label-caption text-[11px] uppercase tracking-widest font-bold text-[#282914]">
+                    <span className="font-label-caption text-[11px] uppercase tracking-widest font-bold text-[#071B2B]">
                       {item.code}
                     </span>
                   </div>
 
                   {item.indicator === "wave" && (
                     <div
-                      className="flex items-center gap-1 h-5 px-2.5 rounded-full bg-[#FFFFFF] border border-[#000000]/10 opacity-70 group-hover:opacity-100 transition-opacity"
+                      className="flex items-center gap-1 h-5 px-2.5 rounded-full bg-[#071B2B] border border-[#19446A] opacity-90 group-hover:opacity-100 transition-opacity"
                       aria-hidden="true"
                     >
-                      <span className="wave-bar w-0.5 h-2 bg-[#282914] rounded-full" />
-                      <span className="wave-bar w-0.5 h-3.5 bg-[#282914] rounded-full" />
-                      <span className="wave-bar w-0.5 h-2.5 bg-[#282914] rounded-full" />
-                      <span className="wave-bar w-0.5 h-4 bg-[#282914] rounded-full" />
-                      <span className="wave-bar w-0.5 h-2 bg-[#282914] rounded-full" />
+                      <span className="wave-bar w-0.5 h-2 bg-[#6594AA] rounded-full" />
+                      <span className="wave-bar w-0.5 h-3.5 bg-[#FFFFFF] rounded-full" />
+                      <span className="wave-bar w-0.5 h-2.5 bg-[#6594AA] rounded-full" />
+                      <span className="wave-bar w-0.5 h-4 bg-[#FFFFFF] rounded-full" />
+                      <span className="wave-bar w-0.5 h-2 bg-[#6594AA] rounded-full" />
                     </div>
                   )}
 
                   {item.indicator === "flow" && (
                     <div
-                      className="flex items-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity"
+                      className="flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-opacity"
                       aria-hidden="true"
                     >
-                      <span className="w-2 h-2 rounded-full bg-[#282914]" />
-                      <span className="w-5 h-0.5 bg-[#282914]/30 overflow-hidden relative">
-                        <span className="absolute inset-0 bg-[#282914] -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
+                      <span className="w-2 h-2 rounded-full bg-[#071B2B]" />
+                      <span className="w-5 h-0.5 bg-[#071B2B]/20 overflow-hidden relative">
+                        <span className="absolute inset-0 bg-[#11503F] -translate-x-full group-hover:translate-x-0 transition-transform duration-300" />
                       </span>
-                      <span className="w-2 h-2 rounded-full border border-[#282914] group-hover:bg-[#c9c8a9] transition-colors" />
+                      <span className="w-2 h-2 rounded-full border border-[#19446A] bg-[#6594AA]/35 group-hover:bg-[#11503F] group-hover:border-[#11503F] transition-colors" />
                     </div>
                   )}
 
                   {item.badge && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#000000]/10 font-label-caption text-[10px] font-semibold text-[#282914]/75">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#6594AA]/18 border border-[#19446A]/20 font-label-caption text-[10px] font-semibold text-[#071B2B]">
                       {item.badge}
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-heading-card text-xl sm:text-2xl font-semibold text-[#282914] mb-2">
+                <h3 className="font-heading-card text-xl sm:text-2xl font-semibold text-[#071B2B] mb-2">
                   {item.title}
                 </h3>
-                <p className="font-body-md text-sm text-[#282914]/80 mb-4 leading-relaxed">
+                <p className="font-body-md text-sm text-[#071B2B]/80 mb-4 leading-relaxed">
                   {item.description}
                 </p>
 
@@ -166,38 +167,39 @@ export function ServicesSection() {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 rounded-md bg-[#FFFFFF] border border-[#000000]/10 font-label-caption text-[10px] font-semibold text-[#282914]"
+                      className="px-2.5 py-0.5 rounded-md bg-[#FFFFFF] border border-[#071B2B]/12 font-label-caption text-[10px] font-semibold text-[#19446A]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <ul className="divide-y divide-[#000000]/10 border-t border-[#000000]/10 font-body-md text-sm text-[#282914]/90 mb-6">
+                <ul className="divide-y divide-[#071B2B]/10 border-t border-[#071B2B]/10 font-body-md text-sm text-[#071B2B]/90 mb-6">
                   {item.bullets.map((bullet) => (
                     <li key={bullet} className="py-2.5 flex items-start gap-2.5">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="15"
-                        height="15"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="shrink-0 mt-0.5 text-[#282914]"
-                        aria-hidden="true"
-                      >
-                        <path d="M20 6 9 17l-5-5" />
-                      </svg>
+                      <span className="w-4 h-4 rounded-full bg-[#6594AA]/20 border border-[#19446A]/20 flex items-center justify-center shrink-0 mt-0.5 text-[#19446A]">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="10"
+                          height="10"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
                       <span>{bullet}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="pt-4 border-t border-[#000000]/10 flex items-center justify-between text-sm font-semibold text-[#282914]">
+              <div className="pt-4 border-t border-[#071B2B]/10 flex items-center justify-between text-sm font-semibold text-[#19446A] group-hover:text-[#11503F] transition-colors">
                 <span>{item.ctaLabel}</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -221,14 +223,14 @@ export function ServicesSection() {
         </div>
 
         {/* Bottom Action Strip */}
-        <div className="rounded-2xl border border-[#000000]/12 bg-[#F2F2F2] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <p className="text-sm text-[#282914]/85 font-medium">
+        <div className="rounded-2xl border border-[#071B2B]/12 bg-[#F4F7FA] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p className="text-sm text-[#071B2B]/85 font-medium">
             Need a voice agent, WhatsApp workflow, or connected system tailored
             to your stack?
           </p>
           <a
             href="#contact"
-            className="group inline-flex items-center justify-center gap-2 px-6 h-11 rounded-lg bg-[#282914] text-[#F2F2F2] border border-[#282914] font-label-btn text-sm font-semibold hover:bg-[#000000] transition-all duration-200 shadow-xs active:scale-[0.98] shrink-0"
+            className="group inline-flex items-center justify-center gap-2 px-6 h-11 rounded-lg bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-label-btn text-sm font-semibold hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] transition-all duration-200 shadow-xs active:scale-[0.98] shrink-0"
           >
             <span>Discuss Your AI Project</span>
             <svg

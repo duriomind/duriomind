@@ -38,16 +38,16 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-10 lg:gap-12 pb-6">
           {/* Left Column: Brand Info & Direct Contact */}
           <div className="max-w-xs flex flex-col items-start">
-            <BrandLogo variant="cobalt" />
+            <BrandLogo variant="dark" />
 
             <p className="font-body-md text-[13.5px] text-[#F5EFE0]/90 leading-relaxed mt-3.5">
               {siteConfig.footerTagline}
             </p>
 
-            <div className="mt-5 flex flex-col gap-2 font-mono text-xs text-[#F5EFE0]/90">
+            <div className="mt-5 flex flex-col gap-1.5 font-mono text-xs text-[#F5EFE0]/90">
               <a
                 href={`mailto:${siteConfig.directEmail}`}
-                className="inline-flex items-center gap-2.5 hover:text-[#FFFFFF] transition-colors"
+                className="group inline-flex items-center gap-2.5 px-2 py-1 -mx-2 rounded-md hover:bg-[#11503F] hover:text-[#FFFFFF] transition-colors w-fit"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +59,7 @@ export function Footer() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-[#F5EFE0]/80"
+                  className="shrink-0 text-[#6594AA] group-hover:text-[#FFFFFF] transition-colors"
                   aria-hidden="true"
                 >
                   <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
@@ -69,7 +69,7 @@ export function Footer() {
               </a>
               <a
                 href={siteConfig.phoneHref}
-                className="inline-flex items-center gap-2.5 hover:text-[#FFFFFF] transition-colors"
+                className="group inline-flex items-center gap-2.5 px-2 py-1 -mx-2 rounded-md hover:bg-[#11503F] hover:text-[#FFFFFF] transition-colors w-fit"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -81,7 +81,7 @@ export function Footer() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-[#F5EFE0]/80"
+                  className="shrink-0 text-[#6594AA] group-hover:text-[#FFFFFF] transition-colors"
                   aria-hidden="true"
                 >
                   <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
@@ -92,7 +92,7 @@ export function Footer() {
                 href={siteConfig.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 hover:text-[#FFFFFF] transition-colors"
+                className="group inline-flex items-center gap-2.5 px-2 py-1 -mx-2 rounded-md hover:bg-[#11503F] hover:text-[#FFFFFF] transition-colors w-fit"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -104,7 +104,7 @@ export function Footer() {
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-[#F5EFE0]/80"
+                  className="shrink-0 text-[#6594AA] group-hover:text-[#FFFFFF] transition-colors"
                   aria-hidden="true"
                 >
                   <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
@@ -119,15 +119,16 @@ export function Footer() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-14 lg:gap-16 md:shrink-0">
             {siteConfig.footerColumns.map((col) => (
               <div key={col.heading}>
-                <h4 className="font-label-caption text-[11px] uppercase tracking-widest text-[#FFFFFF] font-semibold mb-3.5">
-                  {col.heading}
+                <h4 className="inline-flex items-center gap-2 font-label-caption text-[11px] uppercase tracking-widest text-[#FFFFFF] font-semibold mb-3.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#6594AA]" aria-hidden="true" />
+                  <span>{col.heading}</span>
                 </h4>
-                <ul className="flex flex-col gap-2 font-body-md text-[13.5px]">
+                <ul className="flex flex-col gap-1.5 font-body-md text-[13.5px]">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="footer-link text-[#E8F0FF]/90 hover:text-[#FFFFFF] transition-colors"
+                        className="inline-block px-2 py-0.5 -mx-2 rounded-md text-[#E8F0FF]/90 hover:bg-[#11503F] hover:text-[#FFFFFF] transition-colors"
                       >
                         {link.label}
                       </a>

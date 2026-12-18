@@ -16,6 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://duriomind.com"),
   title: "Duriomind | Custom AI Agents & Business Automation",
   description:
     "Duriomind designs, builds and manages custom AI voice agents, chat agents and business automation systems tailored to your business.",
@@ -36,6 +37,21 @@ export const metadata: Metadata = {
       "Custom AI agents, voice automation and connected business workflows. From engineering to deployment and ongoing management.",
     url: "https://duriomind.com/",
     type: "website",
+    images: [
+      {
+        url: "/brand/social-banner-og.png",
+        width: 1200,
+        height: 630,
+        alt: "Duriomind — Custom AI Agents & Business Automation",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Agents Built Around Your Business | Duriomind",
+    description:
+      "Custom AI agents, voice automation and connected business workflows.",
+    images: ["/brand/social-banner-og.png"],
   },
 };
 
@@ -49,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#F2F2F2] text-[#1a1c1c] font-sans flex flex-col selection:bg-[#282914] selection:text-[#F2F2F2]">
+      <body className="min-h-screen bg-[#F4F7FA] text-[#071B2B] font-sans flex flex-col selection:bg-[#19446A] selection:text-[#FFFFFF]">
         {children}
       </body>
     </html>
