@@ -1,4 +1,17 @@
+"use client";
+
 import { capabilitiesData, type CapabilityItem } from "@/data/services";
+
+function getServiceKey(icon: CapabilityItem["icon"]): string {
+  switch (icon) {
+    case "phone":
+      return "voice";
+    case "chat":
+      return "chat";
+    default:
+      return "system";
+  }
+}
 
 function CapabilityIcon({ type }: { type: CapabilityItem["icon"] }) {
   switch (type) {
@@ -90,15 +103,14 @@ export function ServicesSection() {
         <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-16">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-[#19446A]" />
-            OUR CAPABILITIES
+            04 · OUR SOLUTIONS
           </span>
           <h2 className="font-heading-section text-heading-section text-[#071B2B] tracking-tight mb-3">
-            Intelligent agents. Connected workflows. Custom engineered.
+            Voice agents, chat agents, workflow automation and integrations.
           </h2>
           <p className="font-body-lg text-body-lg text-[#071B2B]/80">
-            We build AI-powered systems that do more than generate responses.
-            They understand business context, connect with existing software and
-            execute approved business tasks.
+            We build AI-powered systems that understand business context,
+            connect with existing software and execute approved business tasks.
           </p>
         </div>
 
@@ -108,6 +120,13 @@ export function ServicesSection() {
             <a
               key={item.code}
               href="#contact"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("duriomind:select-service", {
+                    detail: { service: getServiceKey(item.icon), tab: "brief" },
+                  })
+                );
+              }}
               className="group rounded-2xl border border-[#071B2B]/12 bg-[#F4F7FA]/85 p-6 sm:p-8 flex flex-col justify-between h-full shadow-xs hover:-translate-y-1 hover:border-[#11503F] hover:bg-[#FFFFFF] hover:shadow-md transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.995]"
             >
               <div>

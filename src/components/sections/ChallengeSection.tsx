@@ -108,16 +108,15 @@ export function ChallengeSection() {
         <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-14">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-[#19446A]" />
-            THE CHALLENGE
+            03 · BUSINESS PROBLEMS
           </span>
           <h2 className="font-heading-section text-heading-section text-[#071B2B] tracking-tight mb-3">
-            Your business doesn&apos;t need another tool. It needs systems that
-            work together.
+            Missed leads, repetitive communication and disconnected systems.
           </h2>
           <p className="font-body-lg text-body-lg text-[#071B2B]/80">
-            Disconnected software and manual follow-ups slow down response
-            times. We connect your customer channels, CRM and daily operations
-            around one workflow.
+            Your business doesn&apos;t need another disconnected tool. We
+            connect your customer channels, CRM and daily operations around one
+            reliable workflow.
           </p>
         </div>
 

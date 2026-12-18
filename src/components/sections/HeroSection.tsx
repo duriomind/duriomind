@@ -63,10 +63,10 @@ export function HeroSection() {
               </svg>
             </a>
             <a
-              href="#services"
+              href="#demo"
               className="group inline-flex items-center justify-center gap-1.5 px-6 h-11 rounded-lg bg-[#FFFFFF] text-[#071B2B] border border-[#071B2B]/15 font-label-btn text-sm font-semibold hover:bg-[#11503F] hover:text-[#FFFFFF] hover:border-[#11503F] transition-all duration-200 shadow-xs active:scale-[0.98]"
             >
-              <span>Explore Our Solutions</span>
+              <span>See Motion Demo</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="14"

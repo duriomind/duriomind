@@ -8,7 +8,7 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const [scrollProgress, setScrollProgress] = React.useState(0);
-  const [activeHref, setActiveHref] = React.useState("#services");
+  const [activeHref, setActiveHref] = React.useState("#demo");
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -28,11 +28,12 @@ export function Navbar() {
 
   React.useEffect(() => {
     const sectionIds = [
+      "#demo",
       "#services",
       "#industries",
       "#architecture",
+      "#integrations",
       "#pricing",
-      "#faq",
     ];
     const observedSections = sectionIds
       .map((id) => document.querySelector(id))
@@ -126,7 +127,7 @@ export function Navbar() {
               id="mobile-menu-toggle"
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center p-2 rounded-full text-[#071B2B] hover:bg-[#11503F]/12 hover:text-[#11503F] transition-colors focus:outline-none cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#071B2B] hover:bg-[#11503F]/12 hover:text-[#11503F] transition-colors focus:outline-none cursor-pointer"
               aria-label="Toggle Navigation Menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -170,7 +171,7 @@ export function Navbar() {
 
             <a
               href="#contact"
-              className="group inline-flex items-center justify-center gap-1.5 px-5 h-10 rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-[13.5px] hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] transition-all duration-200 shadow-xs active:scale-[0.98]"
+              className="group inline-flex items-center justify-center gap-1.5 px-5 h-11 rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-[13.5px] hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] transition-all duration-200 shadow-xs active:scale-[0.98]"
             >
               <span className="hidden sm:inline">Book a Discovery Call</span>
               <span className="sm:hidden">Let&apos;s Talk</span>
@@ -200,10 +201,11 @@ export function Navbar() {
         id="mobile-drawer-overlay"
         style={{ top: scrolled ? "68px" : "80px" }}
         onClick={() => setMobileMenuOpen(false)}
+        aria-hidden={!mobileMenuOpen}
         className={`fixed inset-0 z-40 bg-[#071B2B]/50 backdrop-blur-xs transition-opacity lg:hidden ${
           mobileMenuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            ? "opacity-100 pointer-events-auto visible"
+            : "opacity-0 pointer-events-none invisible"
         }`}
       >
         <div

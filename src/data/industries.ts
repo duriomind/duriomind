@@ -26,17 +26,17 @@ export const industriesData: IndustrySector[] = [
   {
     sectorLabel: "SECTOR 03",
     icon: "wrench",
-    title: "Home & Professional Services",
+    title: "Professional & Home Services",
     description:
-      "Answer service enquiries, qualify potential customers, coordinate appointments and connect agents with existing business systems.",
-    footerLabel: "Service Intake",
+      "Answer client and service enquiries, qualify potential customers, coordinate Cal.com appointments and sync agents with existing business systems.",
+    footerLabel: "Client & Service Intake",
   },
   {
     sectorLabel: "SECTOR 04",
     icon: "store",
     title: "E-commerce & Retail",
     description:
-      "Support product enquiries, order-related questions, delivery information and customer-service workflows.",
+      "Support product enquiries, order-related questions, delivery updates and automated post-purchase customer-service workflows.",
     footerLabel: "Retail Support",
   },
 ];

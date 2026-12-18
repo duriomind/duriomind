@@ -1,11 +1,15 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BackToTopButton } from "@/components/layout/BackToTopButton";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { ArchitectureSection } from "@/components/sections/ArchitectureSection";
+import { MotionShowcaseSection } from "@/components/sections/MotionShowcaseSection";
 import { ChallengeSection } from "@/components/sections/ChallengeSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
+import { ArchitectureSection } from "@/components/sections/ArchitectureSection";
+import { TrustControlSection } from "@/components/sections/TrustControlSection";
+import { TechnologyIntegrationsSection } from "@/components/sections/TechnologyIntegrationsSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -18,13 +22,19 @@ export default function Home() {
         <div className="section-divider" aria-hidden="true" />
         <HeroSection />
         <div className="section-divider" aria-hidden="true" />
-        <ArchitectureSection />
+        <MotionShowcaseSection />
         <div className="section-divider" aria-hidden="true" />
         <ChallengeSection />
         <div className="section-divider" aria-hidden="true" />
         <ServicesSection />
         <div className="section-divider" aria-hidden="true" />
         <IndustriesSection />
+        <div className="section-divider" aria-hidden="true" />
+        <ArchitectureSection />
+        <div className="section-divider" aria-hidden="true" />
+        <TrustControlSection />
+        <div className="section-divider" aria-hidden="true" />
+        <TechnologyIntegrationsSection />
         <div className="section-divider" aria-hidden="true" />
         <PricingSection />
         <div className="section-divider" aria-hidden="true" />
@@ -35,6 +45,7 @@ export default function Home() {
       <div className="section-divider" aria-hidden="true" />
       <Footer />
       <BackToTopButton />
+      <WhatsAppButton />
     </>
   );
 }

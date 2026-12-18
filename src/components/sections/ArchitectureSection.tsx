@@ -45,17 +45,17 @@ export function ArchitectureSection() {
         <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-16">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-[#19446A]" />
-            OUR ENGINEERING APPROACH
+            06 · HOW WE WORK
           </span>
           <h2
             id="lifecycle-heading"
             className="font-heading-section text-heading-section text-[#071B2B] tracking-tight mb-3"
           >
-            How we build an AI system around your business.
+            Your five-step engineering and delivery process.
           </h2>
           <p className="font-body-lg text-body-lg text-[#071B2B]/80">
-            Five clear steps—from understanding how you work today to running a
-            reliable AI system for your team.
+            From understanding how you work today to running a reliable,
+            monitored AI system for your team.
           </p>
         </div>
 

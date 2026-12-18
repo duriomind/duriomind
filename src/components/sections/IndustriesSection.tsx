@@ -91,10 +91,10 @@ export function IndustriesSection() {
           <div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#19446A]" />
-              INDUSTRY-SPECIFIC SOLUTIONS
+              05 · INDUSTRIES WE SERVE
             </span>
             <h2 className="font-heading-section text-heading-section text-[#071B2B] tracking-tight mb-3">
-              Built for your industry. Configured for your business.
+              Real estate, hospitality, professional services and e-commerce.
             </h2>
             <p className="font-body-lg text-body-lg text-[#071B2B]/80">
               Every business has different customers, workflows and operational

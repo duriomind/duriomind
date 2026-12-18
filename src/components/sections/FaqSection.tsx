@@ -7,7 +7,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = React.useState<number | null>(0);
 
   return (
-    <section className="w-full bg-[#F4F7FA] scroll-mt-16" id="faq">
+    <section className="w-full bg-[#FFFFFF] scroll-mt-16" id="faq">
       <div className="site-frame px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
         <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-16">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6594AA]/15 border border-[#19446A]/20 font-label-caption text-[11px] uppercase tracking-widest text-[#19446A] mb-3 font-bold">
@@ -35,7 +35,7 @@ export function FaqSection() {
                 key={item.question}
                 data-open={String(isOpen)}
                 className={`border-b border-[#071B2B]/15 px-4 sm:px-5 rounded-xl transition-colors duration-200 ${
-                  isOpen ? "bg-[#FFFFFF] border-l-2 border-l-[#19446A]" : ""
+                  isOpen ? "bg-[#F4F7FA] border-l-2 border-l-[#19446A]" : ""
                 }`}
               >
                 <button
