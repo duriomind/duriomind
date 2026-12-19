@@ -120,11 +120,11 @@ export function ChallengeSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch">
           {challenges.map((item) => (
             <div
               key={item.code}
-              className="group p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#071B2B]/12 flex flex-col justify-between shadow-xs hover:border-[#11503F] transition-colors duration-200"
+              className="group p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#071B2B]/12 flex flex-col justify-between h-full shadow-xs hover:border-[#11503F] transition-colors duration-200"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">

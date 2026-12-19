@@ -168,10 +168,10 @@ export function CalBookingWidget() {
 
   const dateKeys = Object.keys(slotsByDate).slice(0, 4);
   const fallbackWindows = [
-    "Tomorrow · 11:00 AM IST / 3:30 PM AEST",
-    "Tomorrow · 4:00 PM IST / 8:30 PM AEST",
-    "In 2 Days · 10:30 AM IST / 3:00 PM AEST",
-    "In 2 Days · 2:30 PM IST / 7:00 PM AEST",
+    "Tomorrow · 11 AM IST / 3:30 PM AEST",
+    "Tomorrow · 4 PM IST / 8:30 PM AEST",
+    "In 2 Days · 10:30 AM IST / 3 PM AEST",
+    "In 2 Days · 2:30 PM IST / 7 PM AEST",
   ];
 
   return (
@@ -225,10 +225,17 @@ export function CalBookingWidget() {
         </div>
       ) : (
         <div>
-          <label className="font-label-caption text-xs uppercase tracking-wider font-semibold text-[#071B2B] block mb-2">
+          <span
+            id="cal-slot-group-label"
+            className="font-label-caption text-xs uppercase tracking-wider font-semibold text-[#071B2B] block mb-2"
+          >
             Select a preferred time window
-          </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          </span>
+          <div
+            className="grid grid-cols-1 sm:grid-cols-2 gap-2"
+            role="group"
+            aria-labelledby="cal-slot-group-label"
+          >
             {fallbackWindows.map((win) => {
               const active = selectedSlot === win;
               return (
@@ -251,36 +258,63 @@ export function CalBookingWidget() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="cal-booking-name"
+            className="font-label-caption text-xs uppercase tracking-wider font-semibold text-[#071B2B]"
+          >
+            Your name
+          </label>
+          <input
+            id="cal-booking-name"
+            type="text"
+            name="booking-name"
+            autoComplete="name"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Alex Mercer"
+            className="h-11 px-4 rounded-lg bg-[#FFFFFF] border border-[#071B2B]/20 text-sm text-[#071B2B] focus:outline-none focus:border-[#19446A] focus:ring-2 focus:ring-[#6594AA]/35"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="cal-booking-email"
+            className="font-label-caption text-xs uppercase tracking-wider font-semibold text-[#071B2B]"
+          >
+            Work email
+          </label>
+          <input
+            id="cal-booking-email"
+            type="email"
+            name="booking-email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="alex@company.com"
+            className="h-11 px-4 rounded-lg bg-[#FFFFFF] border border-[#071B2B]/20 text-sm text-[#071B2B] focus:outline-none focus:border-[#19446A] focus:ring-2 focus:ring-[#6594AA]/35"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label
+          htmlFor="cal-booking-notes"
+          className="font-label-caption text-xs uppercase tracking-wider font-semibold text-[#071B2B]"
+        >
+          Current CRM / channel
+        </label>
         <input
+          id="cal-booking-notes"
           type="text"
-          name="booking-name"
-          autoComplete="name"
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Your name *"
-          className="h-11 px-4 rounded-lg bg-[#FFFFFF] border border-[#071B2B]/20 text-sm text-[#071B2B] focus:outline-none focus:border-[#19446A] focus:ring-2 focus:ring-[#6594AA]/35"
-        />
-        <input
-          type="email"
-          name="booking-email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Work email *"
+          name="booking-notes"
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="e.g. WhatsApp + Zoho"
           className="h-11 px-4 rounded-lg bg-[#FFFFFF] border border-[#071B2B]/20 text-sm text-[#071B2B] focus:outline-none focus:border-[#19446A] focus:ring-2 focus:ring-[#6594AA]/35"
         />
       </div>
-
-      <input
-        type="text"
-        name="booking-notes"
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        placeholder="What CRM/channel are you connecting? (e.g. WhatsApp + Zoho / ServiceM8)"
-        className="h-11 px-4 rounded-lg bg-[#FFFFFF] border border-[#071B2B]/20 text-sm text-[#071B2B] focus:outline-none focus:border-[#19446A] focus:ring-2 focus:ring-[#6594AA]/35"
-      />
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button

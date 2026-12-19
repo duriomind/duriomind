@@ -150,8 +150,8 @@ export function IndustriesSection() {
                   {sector.description}
                 </p>
               </div>
-              <div className="pt-4 mt-5 border-t border-[#071B2B]/10 flex items-center justify-between">
-                <span className="font-label-caption text-[11px] uppercase tracking-wider text-[#19446A] group-hover:text-[#11503F] transition-colors font-medium">
+              <div className="pt-4 mt-5 border-t border-[#071B2B]/10 flex items-center justify-between gap-2">
+                <span className="whitespace-nowrap font-label-caption text-[11px] uppercase tracking-wider text-[#19446A] group-hover:text-[#11503F] transition-colors font-medium">
                   {sector.footerLabel}
                 </span>
                 <svg

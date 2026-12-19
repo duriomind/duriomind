@@ -147,7 +147,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Meta Row */}
-        <div className="pt-5 pb-6 border-t border-[#F5EFE0]/18 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-label-caption text-xs text-[#F5EFE0]/90">
+        <div className="pt-5 pb-20 sm:pb-16 lg:pb-8 lg:pr-52 border-t border-[#F5EFE0]/18 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-label-caption text-xs text-[#F5EFE0]/90">
           <p className="tracking-wide">{siteConfig.copyright}</p>
           <p className="tracking-wide">
             {siteConfig.directEmail} · {siteConfig.phoneDisplay}

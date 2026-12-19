@@ -115,7 +115,7 @@ export function ServicesSection() {
         </div>
 
         {/* 4 Structured Editorial Capability Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch mb-8">
           {capabilitiesData.map((item) => (
             <a
               key={item.code}

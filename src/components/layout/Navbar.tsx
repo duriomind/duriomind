@@ -1,14 +1,18 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/site-config";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const [scrollProgress, setScrollProgress] = React.useState(0);
-  const [activeHref, setActiveHref] = React.useState("#demo");
+  const [activeHref, setActiveHref] = React.useState("/#demo");
 
   React.useEffect(() => {
     const onScroll = () => {
@@ -27,6 +31,10 @@ export function Navbar() {
   }, []);
 
   React.useEffect(() => {
+    if (!isHome) {
+      return;
+    }
+
     const sectionIds = [
       "#demo",
       "#services",
@@ -34,6 +42,8 @@ export function Navbar() {
       "#architecture",
       "#integrations",
       "#pricing",
+      "#faq",
+      "#contact",
     ];
     const observedSections = sectionIds
       .map((id) => document.querySelector(id))
@@ -47,7 +57,12 @@ export function Navbar() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveHref(`#${entry.target.id}`);
+            const id = entry.target.id;
+            if (id === "faq" || id === "contact") {
+              setActiveHref("");
+            } else {
+              setActiveHref(`/#${id}`);
+            }
           }
         });
       },
@@ -56,7 +71,7 @@ export function Navbar() {
 
     observedSections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   React.useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -100,23 +115,23 @@ export function Navbar() {
           {/* Desktop Segmented Pill Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#071B2B]/[0.05] border border-[#071B2B]/[0.08]"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1 p-1.5 rounded-full bg-[#071B2B]/[0.05] border border-[#071B2B]/[0.08]"
           >
             {siteConfig.navItems.map((item) => {
-              const isActive = activeHref === item.href;
+              const isActive = isHome && activeHref === item.href;
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setActiveHref(item.href)}
-                  className={`nav-pill-link px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-180 ${
+                  className={`nav-pill-link whitespace-nowrap px-3 xl:px-4 py-1.5 rounded-full text-[13px] xl:text-[13.5px] font-medium transition-colors duration-180 ${
                     isActive
                       ? "bg-[#071B2B] text-[#FFFFFF] shadow-xs hover:bg-[#11503F]"
                       : "nav-underline text-[#071B2B]/75 hover:text-[#11503F] hover:bg-[#11503F]/10"
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -169,9 +184,9 @@ export function Navbar() {
               )}
             </button>
 
-            <a
-              href="#contact"
-              className="group inline-flex items-center justify-center gap-1.5 px-5 h-11 rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-[13.5px] hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] transition-all duration-200 shadow-xs active:scale-[0.98]"
+            <Link
+              href="/#contact"
+              className="group whitespace-nowrap shrink-0 inline-flex items-center justify-center gap-1.5 px-4 xl:px-5 h-11 rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-[13px] xl:text-[13.5px] hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] transition-all duration-200 shadow-xs active:scale-[0.98]"
             >
               <span className="hidden sm:inline">Book a Discovery Call</span>
               <span className="sm:hidden">Let&apos;s Talk</span>
@@ -191,7 +206,7 @@ export function Navbar() {
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -227,12 +242,12 @@ export function Navbar() {
 
             <nav className="flex flex-col gap-1.5 py-1">
               {siteConfig.navItems.map((item, idx) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`group flex items-center justify-between py-2.5 px-3.5 text-sm font-medium text-[#071B2B] rounded-full transition-colors ${
-                    idx === 0
+                    isHome && idx === 0
                       ? "bg-[#FFFFFF] border border-[#19446A]/45 shadow-xs hover:bg-[#11503F] hover:text-[#FFFFFF] hover:border-[#11503F]"
                       : "hover:bg-[#11503F] hover:text-[#FFFFFF]"
                   }`}
@@ -254,18 +269,18 @@ export function Navbar() {
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
                   </svg>
-                </a>
+                </Link>
               ))}
             </nav>
 
             <div className="pt-2 flex flex-col gap-2.5">
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full h-11 flex items-center justify-center rounded-full bg-[#19446A] text-[#FFFFFF] border border-[#19446A] font-semibold text-sm hover:bg-[#11503F] hover:border-[#11503F] hover:text-[#FFFFFF] shadow-sm transition-colors"
               >
                 Book a Discovery Call
-              </a>
+              </Link>
               <a
                 href={siteConfig.whatsappHref}
                 target="_blank"

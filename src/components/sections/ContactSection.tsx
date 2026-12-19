@@ -193,7 +193,7 @@ export function ContactSection() {
           {/* Right: Dual-Mode Scheduler (Cal.com) & Project Brief */}
           <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#071B2B]/12 rounded-xl p-6 lg:p-8">
             <div
-              className="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-[#F4F7FA] border border-[#071B2B]/10 mb-6"
+              className="grid grid-cols-2 gap-1.5 sm:gap-2 p-1.5 rounded-xl bg-[#F4F7FA] border border-[#071B2B]/10 mb-6"
               role="tablist"
               aria-label="Booking options"
             >
@@ -202,23 +202,23 @@ export function ContactSection() {
                 role="tab"
                 aria-selected={activeTab === "cal"}
                 onClick={() => setActiveTab("cal")}
-                className={`h-10 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`min-h-11 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === "cal"
                     ? "bg-[#071B2B] text-[#FFFFFF] shadow-xs"
-                    : "text-[#071B2B]/75 hover:text-[#11503F]"
+                    : "text-[#071B2B]/80 hover:text-[#11503F]"
                 }`}
               >
-                Book Appointment (Cal.com)
+                Book Call<span className="hidden sm:inline"> (Cal.com)</span>
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "brief"}
                 onClick={() => setActiveTab("brief")}
-                className={`h-10 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`min-h-11 px-2.5 sm:px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === "brief"
                     ? "bg-[#071B2B] text-[#FFFFFF] shadow-xs"
-                    : "text-[#071B2B]/75 hover:text-[#11503F]"
+                    : "text-[#071B2B]/80 hover:text-[#11503F]"
                 }`}
               >
                 Send Project Brief
@@ -342,7 +342,7 @@ export function ContactSection() {
                       id="contact-stack"
                       name="currentStack"
                       type="text"
-                      placeholder="Zoho, HubSpot, ServiceM8, Cal.com..."
+                      placeholder="Zoho, HubSpot, ServiceM8"
                       className="h-11 px-4 rounded-lg bg-[#FFFFFF] border border-[#071B2B]/20 text-[#071B2B] font-body-md focus:outline-none focus:border-[#19446A] focus:ring-2 focus:ring-[#6594AA]/35"
                     />
                   </div>

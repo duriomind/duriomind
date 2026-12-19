@@ -29,14 +29,14 @@ export function PricingSection() {
         </div>
 
         {/* 3 Main Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-8 pt-3">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch mb-8 pt-4">
           {pricingTiers.map((tier) => (
             <div
               key={tier.title}
               className={
                 tier.featured
                   ? "group rounded-2xl border-2 border-[#19446A] p-7 sm:p-8 flex flex-col justify-between h-full relative shadow-[0_14px_36px_-14px_rgba(25,68,106,0.22)] bg-[#FFFFFF] hover:-translate-y-1 hover:border-[#11503F] hover:shadow-[0_18px_40px_-14px_rgba(17,80,63,0.26)] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  : "group rounded-2xl border border-[#071B2B]/12 p-7 sm:p-8 flex flex-col justify-between h-full relative shadow-xs bg-[#FFFFFF] hover:-translate-y-1 hover:border-[#11503F] hover:shadow-md transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  : "group rounded-2xl border-2 border-[#071B2B]/12 p-7 sm:p-8 flex flex-col justify-between h-full relative shadow-xs bg-[#FFFFFF] hover:-translate-y-1 hover:border-[#11503F] hover:shadow-md transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
               }
             >
               {tier.badge && (
@@ -46,7 +46,7 @@ export function PricingSection() {
               )}
 
               <div>
-                <h3 className="font-heading-card text-lg xl:text-[19px] font-semibold text-[#071B2B] mb-3 whitespace-nowrap">
+                <h3 className="font-heading-card text-lg lg:text-[17px] xl:text-[19px] font-semibold text-[#071B2B] mb-3 lg:min-h-[3.5rem] leading-snug">
                   {tier.title}
                 </h3>
 
@@ -59,11 +59,11 @@ export function PricingSection() {
                   </span>
                 </div>
 
-                <p className="font-body-md text-[13px] font-semibold text-[#071B2B] mt-3 mb-2">
+                <p className="font-body-md text-[13px] font-semibold text-[#071B2B] mt-3 mb-2 lg:min-h-[2.5rem]">
                   {tier.summary}
                 </p>
 
-                <p className="font-body-md text-[13.5px] text-[#071B2B]/70 mb-6 leading-relaxed">
+                <p className="font-body-md text-[13.5px] text-[#071B2B]/70 mb-6 leading-relaxed lg:min-h-[4.25rem]">
                   {tier.description}
                 </p>
 
@@ -141,8 +141,8 @@ export function PricingSection() {
         {/* Enterprise AI Systems Banner */}
         <div className="p-6 sm:p-8 rounded-2xl border border-[#071B2B]/12 bg-[#FFFFFF] shadow-xs flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-6">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2.5 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#071B2B] border border-[#19446A] font-label-caption text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+            <div className="flex flex-wrap items-center gap-2.5 mb-2">
+              <span className="whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full bg-[#071B2B] border border-[#19446A] font-label-caption text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]">
                 CUSTOM QUOTATION
               </span>
               <h3 className="font-heading-card text-xl font-semibold text-[#071B2B]">

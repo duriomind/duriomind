@@ -14,9 +14,9 @@ export default function NotFound() {
           <h1 className="font-heading-section text-3xl sm:text-4xl text-[#071B2B] mb-3">
             This page could not be found.
           </h1>
-          <p className="text-sm sm:text-base text-[#071B2B]/75 max-w-md mx-auto mb-8">
-            The link you followed may have moved. Return to the homepage to
-            explore our AI solutions or book a discovery call.
+          <p className="text-sm sm:text-base text-[#071B2B]/75 max-w-lg mx-auto mb-8">
+            That page may have moved. Return home to explore Duriomind&apos;s
+            AI systems or book a discovery call.
           </p>
           <Link
             href="/"

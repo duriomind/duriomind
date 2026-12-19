@@ -29,7 +29,7 @@ export const industriesData: IndustrySector[] = [
     title: "Professional & Home Services",
     description:
       "Answer client and service enquiries, qualify potential customers, coordinate Cal.com appointments and sync agents with existing business systems.",
-    footerLabel: "Client & Service Intake",
+    footerLabel: "Service Intake",
   },
   {
     sectorLabel: "SECTOR 04",

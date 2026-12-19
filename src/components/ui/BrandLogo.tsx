@@ -25,7 +25,7 @@ export function BrandLogo({ variant = "primary" }: BrandLogoProps) {
 
   return (
     <Link
-      href="#"
+      href="/"
       className="inline-flex items-center gap-2.5 group focus:outline-none shrink-0 transition-opacity duration-180 hover:opacity-90"
       aria-label="Duriomind Home"
     >

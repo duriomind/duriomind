@@ -164,7 +164,7 @@ export function MotionShowcaseSection() {
 
           {/* Interactive Chapter Tabs */}
           <div
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-wrap lg:flex-nowrap items-center gap-2 shrink-0"
             role="tablist"
             aria-label="Demo Scenes"
           >
@@ -177,10 +177,10 @@ export function MotionShowcaseSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => handleSelectScene(idx)}
-                  className={`px-3.5 py-2 rounded-full font-label-caption text-[11px] uppercase tracking-wider font-semibold transition-all cursor-pointer ${
+                  className={`whitespace-nowrap px-3.5 py-2 rounded-full font-label-caption text-[11px] uppercase tracking-wider font-semibold transition-colors duration-150 cursor-pointer ${
                     active
                       ? "bg-[#071B2B] text-[#FFFFFF] shadow-xs"
-                      : "bg-[#F4F7FA] text-[#071B2B]/75 border border-[#071B2B]/12 hover:bg-[#11503F] hover:text-[#FFFFFF] hover:border-[#11503F]"
+                      : "bg-[#F4F7FA] text-[#071B2B]/80 border border-[#071B2B]/12 hover:bg-[#11503F] hover:text-[#FFFFFF] hover:border-[#11503F]"
                   }`}
                 >
                   {scene.label}
@@ -215,7 +215,7 @@ export function MotionShowcaseSection() {
 
           {/* Floating Channel & Integration Badges */}
           <div
-            className={`hidden md:flex items-center justify-center w-14 h-14 rounded-2xl bg-[#25D366] text-[#FFFFFF] shadow-[0_14px_30px_-8px_rgba(37,211,102,0.5)] absolute left-[12%] lg:left-[18%] top-[44%] transition-all duration-500 ${
+            className={`hidden md:flex items-center justify-center w-14 h-14 rounded-2xl bg-[#25D366] text-[#FFFFFF] shadow-[0_14px_30px_-8px_rgba(37,211,102,0.5)] absolute left-[5%] lg:left-[8%] xl:left-[16%] top-[44%] transition-all duration-500 ${
               sceneIdx === 0
                 ? "scale-110 opacity-100 -translate-y-2"
                 : "scale-95 opacity-75 translate-y-1"
@@ -239,7 +239,7 @@ export function MotionShowcaseSection() {
           </div>
 
           <div
-            className={`hidden md:flex flex-col gap-2.5 absolute right-[10%] lg:right-[16%] top-[32%] transition-all duration-500 ${
+            className={`hidden md:flex flex-col gap-2.5 absolute right-[4%] lg:right-[6%] xl:right-[14%] top-[34%] transition-all duration-500 ${
               sceneIdx >= 1
                 ? "opacity-100 translate-y-0"
                 : "opacity-80 translate-y-2"
@@ -301,14 +301,14 @@ export function MotionShowcaseSection() {
             <div className="flex-1 p-3.5 flex flex-col justify-between bg-[#F4F7FA]">
               {sceneIdx === 0 && (
                 <div className="space-y-2.5">
-                  <div className="mx-auto w-fit px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#071B2B]/10 text-[9px] text-[#071B2B]/65 font-medium">
+                  <div className="mx-auto w-fit px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#071B2B]/10 text-[9px] text-[#071B2B]/75 font-medium">
                     Today
                   </div>
                   <div className="bg-[#FFFFFF] border border-[#071B2B]/10 rounded-2xl rounded-tl-sm p-3 shadow-xs transition-all duration-300">
                     <p className="text-[11px] text-[#071B2B] leading-snug">
                       Hi! Can I reschedule my consultation to 4 PM tomorrow?
                     </p>
-                    <span className="block text-right text-[8px] text-[#071B2B]/45 mt-1">
+                    <span className="block text-right text-[8px] text-[#071B2B]/70 mt-1">
                       10:24 AM
                     </span>
                   </div>
@@ -426,18 +426,32 @@ export function MotionShowcaseSection() {
                 </div>
               )}
 
-              {/* Bottom Fake Input Bar */}
-              <div className="mt-3 px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#071B2B]/12 flex items-center justify-between text-[10px] text-[#071B2B]/45">
-                <span>+ Message</span>
-                <span className="w-5 h-5 rounded-full bg-[#19446A] text-[#FFFFFF] flex items-center justify-center text-[9px]">
-                  →
-                </span>
-              </div>
+              {/* Scene-Aware Bottom Status / Input Bar */}
+              {sceneIdx === 0 ? (
+                <div className="mt-3 px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#071B2B]/15 flex items-center justify-between text-[10px] font-medium text-[#071B2B]/75">
+                  <span>+ Message</span>
+                  <span className="w-5 h-5 rounded-full bg-[#19446A] text-[#FFFFFF] flex items-center justify-center text-[9px]">
+                    →
+                  </span>
+                </div>
+              ) : sceneIdx === 1 ? (
+                <div className="mt-3 px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#071B2B]/15 flex items-center justify-between text-[9.5px] font-medium text-[#071B2B]/80">
+                  <span>End-to-End Call Guardrails</span>
+                  <span className="w-2 h-2 rounded-full bg-[#11503F]" />
+                </div>
+              ) : (
+                <div className="mt-3 px-3 py-1.5 rounded-full bg-[#FFFFFF] border border-[#071B2B]/15 flex items-center justify-between text-[9.5px] font-medium text-[#071B2B]/80">
+                  <span>Webhook Sync · 200 OK</span>
+                  <span className="w-5 h-5 rounded-full bg-[#11503F] text-[#FFFFFF] flex items-center justify-center text-[9px]">
+                    ✓
+                  </span>
+                </div>
+              )}
             </div>
           </div>
 
           {/* Bottom-Center Synchronized Caption Pill */}
-          <div className="relative z-20 -mt-3">
+          <div className="relative z-20 mt-5">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#071B2B] text-[#FFFFFF] border border-[#6594AA]/30 shadow-md font-display text-xs sm:text-sm font-semibold tracking-tight">
               <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
               <span>{activeCaption}</span>
@@ -445,7 +459,7 @@ export function MotionShowcaseSection() {
           </div>
 
           {/* Bottom-Right Playback Controls */}
-          <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:right-5 z-20 flex items-center gap-2">
+          <div className="mt-4 lg:mt-0 lg:absolute lg:bottom-5 lg:right-5 z-20 flex items-center gap-2">
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
